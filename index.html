@@ -551,6 +551,24 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     });
   });
 })();
+
+(function(){
+  var woord = document.querySelector('#contact h2 .misreg');
+  if(!woord) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var woorden = ['oplossen','slopen','bouwen','uitpluizen','omdenken','verbeteren'];
+  var i = Math.max(0, woorden.indexOf(woord.textContent.trim()));
+
+  setInterval(function(){
+    i = (i + 1) % woorden.length;
+    woord.textContent = woorden[i];
+    woord.setAttribute('data-text', woorden[i]);
+    // korte misregistratieflits bij het wisselen
+    woord.classList.add('on');
+    setTimeout(function(){ woord.classList.remove('on'); }, 420);
+  }, 2800);
+})();
 </script>
 </body>
 </html>
