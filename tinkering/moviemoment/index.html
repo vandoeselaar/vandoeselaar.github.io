@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovieMoment</title>
+<meta name="description" content="A public pay phone that calls strangers, and waits for them to call back">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/moviemoment/">
+<meta property="og:title" content="MovieMoment">
+<meta property="og:description" content="A public pay phone that calls strangers, and waits for them to call back">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/moviemoment/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/img/og-movie.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MovieMoment","description":"A public pay phone that calls strangers, and waits for them to call back","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/moviemoment/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2010-05-21","image":"https://vandoeselaar.com/img/og-movie.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"MovieMoment","item":"https://vandoeselaar.com/tinkering/moviemoment/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">moviemoment</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>MovieMoment</h1>
+<p class="intro">A public pay phone that calls strangers, and waits for them to call back</p>
+<p class="datum">Job van Doeselaar, <time datetime="2010-05-21">May 2010</time></p>
+</div>
+<div class="post">
+<p>You know the scene. Someone walks down an empty street, passes a pay phone, and it starts to ring. In a film they always pick up.</p>
+<p>MovieMoment is a project where a public pay phone dials random phone numbers and directly disconnects. Very often people call back to the unknown caller and unknowingly call this public pay phone. Which creates a movie moment for the unsuspecting passerby.</p>
+<div class="los">
+<figure><a href="/tinkering/wp-content/uploads/2019/06/CIMG0947.jpg"><img src="/tinkering/wp-content/uploads/2019/06/CIMG0947-w1536.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2019/06/CIMG0947-w768.jpg 768w, /tinkering/wp-content/uploads/2019/06/CIMG0947-w1536.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="A jetty on the water in Rotterdam with a grey pay phone on the railing and a cargo ship behind it" loading="lazy"></a><figcaption>The pay phone on a jetty in Rotterdam</figcaption></figure>
+</div>
+<h2>How it works</h2>
+<ol>
+<li>The pay phone dials a random number.</li>
+<li>It hangs up at once, so all that is left is a missed call from an unknown number.</li>
+<li>Somebody gets curious and calls back.</li>
+<li>The pay phone rings in the street, and whoever happens to walk by can answer it.</li>
+</ol>
+<p>So there are two people on the line who do not know each other, and neither of them knows why the other one is there.</p>
+<h2>A mobile phone inside a pay phone</h2>
+<p>The pay phone is an old PTT coin phone with a rotary dial. The calling is done by a mobile phone hidden inside it. I took the front off that phone and soldered wires to the contacts of its keypad, so a microcontroller can press the keys. That microcontroller is a Sanguino, an Arduino-compatible board with more pins than a normal Arduino.</p>
+<div class="galerij twee">
+<figure><a href="/tinkering/wp-content/uploads/2019/06/CIMG0849.jpg"><img src="/tinkering/wp-content/uploads/2019/06/CIMG0849-w1536.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2019/06/CIMG0849-w768.jpg 768w, /tinkering/wp-content/uploads/2019/06/CIMG0849-w1536.jpg 1536w" sizes="(max-width: 840px) 46vw, 372px" alt="Green prototype board with an opened mobile phone tied to it and many red, yellow and black wires" loading="lazy"></a><figcaption>Wires on the keypad of the mobile phone</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/06/CIMG0850.jpg"><img src="/tinkering/wp-content/uploads/2019/06/CIMG0850-w1536.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2019/06/CIMG0850-w768.jpg 768w, /tinkering/wp-content/uploads/2019/06/CIMG0850-w1536.jpg 1536w" sizes="(max-width: 840px) 46vw, 372px" alt="The same prototype board with a red Sanguino microcontroller board plugged in" loading="lazy"></a><figcaption>The Sanguino in its socket</figcaption></figure>
+</div>
+<div class="los">
+<figure><a href="/tinkering/wp-content/uploads/2019/06/CIMG0893.jpg"><img src="/tinkering/wp-content/uploads/2019/06/CIMG0893-w1536.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2019/06/CIMG0893-w768.jpg 768w, /tinkering/wp-content/uploads/2019/06/CIMG0893-w1536.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="The metal inside of a coin phone on a table, with the wired prototype board next to it" loading="lazy"></a><figcaption>The inside of the coin phone, with the electronics next to it</figcaption></figure>
+</div>
+<h2>Did people call back?</h2>
+<p>They did. This is the display of the mobile phone inside: 50 missed calls.</p>
+<div class="los">
+<figure><a href="/tinkering/wp-content/uploads/2019/06/CIMG0982.jpg"><img src="/tinkering/wp-content/uploads/2019/06/CIMG0982-w1536.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2019/06/CIMG0982-w768.jpg 768w, /tinkering/wp-content/uploads/2019/06/CIMG0982-w1536.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Mobile phone between wires and terminal blocks, its display reads 50 Gemiste oproepen, Dutch for 50 missed calls" loading="lazy"></a><figcaption>“50 Gemiste oproepen”: 50 missed calls</figcaption></figure>
+</div>
+<div class="los">
+<figure><a href="/tinkering/wp-content/uploads/2019/06/CIMG0950.jpg"><img src="/tinkering/wp-content/uploads/2019/06/CIMG0950-w1536.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2019/06/CIMG0950-w768.jpg 768w, /tinkering/wp-content/uploads/2019/06/CIMG0950-w1536.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Grey coin phone with a rotary dial on the railing of the jetty, under a sign with the number 1318" loading="lazy"></a><figcaption>Waiting for the next call</figcaption></figure>
+</div>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/midi-controller-for-traktor/">MIDI controller for Traktor</a><span>Arcade buttons in a wooden case, used for two years of sets</span></li>
+<li><a href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a><span>What a CDJ does when you let go of the wheel</span></li>
+<li><a href="/tinkering/sega-megadrive-arduino-mod-chip/">Mega Drive Arduino mod chip</a><span>Region switching with the reset button, plus multi-BIOS</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

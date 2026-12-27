@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGB ( SCART ) to Component Transcoder</title>
+<meta name="description" content="Old consoles on a new TV for under 15 euros">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/rgb-scart-to-component-transcoder/">
+<meta property="og:title" content="RGB ( SCART ) to Component Transcoder">
+<meta property="og:description" content="Old consoles on a new TV for under 15 euros">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/rgb-scart-to-component-transcoder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-1536x1152.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"RGB ( SCART ) to Component Transcoder","description":"Old consoles on a new TV for under 15 euros","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/rgb-scart-to-component-transcoder/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2020-10-31","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-1536x1152.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"RGB SCART to component transcoder","item":"https://vandoeselaar.com/tinkering/rgb-scart-to-component-transcoder/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">rgb scart to component transcoder</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>RGB ( SCART ) to Component Transcoder</h1>
+<p class="intro">Old consoles on a new TV for under 15 euros</p>
+<p class="datum">Job van Doeselaar, <time datetime="2020-10-31">October 2020</time></p>
+</div>
+<div class="post">
+<p>Last year I wanted to move my gameconsoles to the living room. When I bought the TV 2 years ago I made sure it could connect with Composite and Component signal. The problem is that my brand new 4K TV does not support resolutions below 480i. At least not according to the manual.</p>
+<p>I already knew my Sega MegaDrive video signal looked sharpest when used with a proper RGB cable. I’ve used it with an old monitor that had a SCART input. My new 4K TV doesn’t have SCART input but it does accept a Component signal. So I started searching for the cheapest option to convert RGB SCART to Component. You might ask why I didn’t go for a cheap SCART to HDMI option, well they lag! and on top of that a modern TV already adds some lag by upscaling the input signal. Be sure to set your TV image to “gaming mode” to reduce the lag as much as possible. Converting your old consoles video signal is a freaking wormhole! After hours of reading and searching I stumbled on a project on <a href="https://github.com/dekkit/RGB-to-Component-Transcoder">GitHub</a> by a user called “dekkit”.</p>
+<p>So I downloaded the PCB (version 3) and ordered pcb’s from <a href="https://jlcpcb.com">JLCPCB</a>. They offer an excellent service and I received the pcb’s within a week!</p>
+<p>Then I had to find all the parts, some parts are becoming hard to find, so as usual I ordered some extra’s. The transcoder board is build around a <a href="/tinkering/wp-content/uploads/2021/02/233857_DS.pdf">BA7230LS</a> (NTSC color TV signal encoder) a <a href="/tinkering/wp-content/uploads/2021/02/lm1881.pdf">LM1881</a> (video sync separator) and finally a <a href="/tinkering/wp-content/uploads/2021/02/ths7374.pdf">THS7374</a> (component and composite video Amplifier). In the picture below the 5volts the boards needs to operate is provided by the SCART connection. Although the power draw is minimal you should probably better use a separate power supply. Some SCART cables also provide other voltages, for instance the SNES provides 5volts and 12volts, so be sure to double check!</p>
+<p>Anyway, here is a picture of the build;</p>
+<div class="galerij twee">
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9934-scaled-e1612901851493-1536x1152.jpg 1536w" sizes="(max-width: 840px) 46vw, 372px" alt="Blue circuit board labelled Dek&#x27;s RGB to Component Transcoder, with cables soldered to both sides" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9935-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9935-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9935-225x300.jpg 225w, /tinkering/wp-content/uploads/2021/02/IMG_9935-768x1024.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9935-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2021/02/IMG_9935-1536x2048.jpg 1536w" sizes="(max-width: 840px) 46vw, 372px" alt="The whole transcoder with a SCART connector on one cable" loading="lazy"></a></figure>
+</div>
+<p>The manual of my TV stated it only supported resolutions of 480i and up but the MegaDrive outputs 240p. It turns out there are quite a few TV’s that interpret a 240p signal as 480i. This is a gamble though, other TV’s will give a “No Signal” error….</p>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9933-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9933-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9933-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9933-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9933-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9933-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Sonic and Tails in a snow level, photographed from the TV" loading="lazy"></a></figure>
+<p>The above image shows the first result. I think it looks decent but the colors are a bit off. So I used the potentiometers to finetune the Red, Green and Blue values.</p>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9931-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9931-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9931-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9931-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9931-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9931-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="The same scene with Sonic and Tails in a second photo from the TV" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9924-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9924-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9924-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9924-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9924-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9924-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Menu of Sonic 3 Complete on a TV screen" loading="lazy"></a></figure>
+<p>Looks pretty good I think 🙂 It’s not perfect but considering the cost it’s good! So how much? Well you will probably have to order duplicate parts which can add to the cost significantly but if you could make just one it will set you back less then 15 euro’s!</p>
+<p>If you want to DIY a cheap solution this is a fun project to do. Be aware you should be able to solder small parts, the <a href="/tinkering/wp-content/uploads/2021/02/ths7374.pdf">THS7374</a> is TTSOP-14 package so very small pins. I do have some PCB’s and parts left. If you are interested in buying, <a href="https://vandoeselaar.com/#contact" id="mail">send me an email</a>.</p>
+<p>There are ways to get an even better video quality and convert to HDMI. If you are willing to just spend slightly more (around 40euro’s) and build/mod yourself a <a href="/tinkering/modding-a-gbs-8200/">GBS 8200 Control</a>. Anyway 🍻 and happy gaming.</p>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0326-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0326-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0326-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0326-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0326-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0326-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Princess Peach and Mario in Super Mario World art on a TV screen" loading="lazy"></a></figure>
+<div class="galerij vier">
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9919-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9919-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9919-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9919-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9919-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9919-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Close-up of Sonic in front of a purple brick wall" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9920-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9920-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9920-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9920-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9920-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9920-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Sonic in a level with purple brick walls and gold blocks" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9927-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9927-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9927-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9927-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9927-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9927-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Sonic and Tails on the screen between the special stages" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9932-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9932-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9932-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9932-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9932-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9932-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Sonic and Tails in the snow level, with the ring counter" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9928-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9928-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9928-225x300.jpg 225w, /tinkering/wp-content/uploads/2021/02/IMG_9928-768x1024.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9928-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2021/02/IMG_9928-1536x2048.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Screen with the text Sonic got all Chaos Emeralds" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9929-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9929-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9929-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_9929-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9929-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_9929-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Close-up of the Chaos Emeralds and the score" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0330-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0330-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0330-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0330-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0330-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0330-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Mario with a cape flying above a Goomba in Super Mario World" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0332-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0332-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0332-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0332-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0332-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0332-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 264px" alt="Close-up of the word Mario and the score" loading="lazy"></a></figure>
+</div>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/retro-gaming-choosing-composite-component-or-scart-rgb/">Composite, component or SCART</a><span>What the plugs do, and why waterfalls look different</span></li>
+<li><a href="/tinkering/modding-a-gbs-8200/">Modding a GBS 8200</a><span>A cheap arcade board as a lag-free upscaler</span></li>
+<li><a href="/tinkering/nintendo-64-rgb-mod/">Nintendo 64 RGB mod</a><span>Which chip you have and which board fits it</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

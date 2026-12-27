@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modding a GBS 8200</title>
+<meta name="description" content="A cheap arcade board as a lag-free upscaler">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/modding-a-gbs-8200/">
+<meta property="og:title" content="Modding a GBS 8200">
+<meta property="og:description" content="A cheap arcade board as a lag-free upscaler">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/modding-a-gbs-8200/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2021/02/717DSZBMR6L._AC_SL1000_.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Modding a GBS 8200","description":"A cheap arcade board as a lag-free upscaler","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/modding-a-gbs-8200/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2020-09-05","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2021/02/717DSZBMR6L._AC_SL1000_.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Modding a GBS 8200","item":"https://vandoeselaar.com/tinkering/modding-a-gbs-8200/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">modding a gbs 8200</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Modding a GBS 8200</h1>
+<p class="intro">A cheap arcade board as a lag-free upscaler</p>
+<p class="datum">Job van Doeselaar, <time datetime="2020-09-05">September 2020</time></p>
+</div>
+<div class="post">
+<p>When you want to use your retro gaming consoles with your modern TV you probably will find cheap SCART to HDMI devices, please do not buy those. These devices will add lag and will ruin your gameplay!</p>
+<p>There are some good devices available like the RetroTINK or the OSSC but I like to DIY so when I stumbled across the <a href="https://github.com/ramapcsx2/gbs-control">GBS 8200 Control</a> I knew I wanted to build one. The GBS 8200 is supposed to be used with arcade boards to connect the CGA/EGA/YUV to VGA monitors but with custom firmware, you can use it with the 240p signal from your game consoles like the SNES and Sega MegaDrive, and best of all I bought one of amazon for 22 Euro including shipping. If you don’t mind the wait you can order even cheaper from AliExpress! You will need some additional parts so the total build will be around 40 euro. This is incredible considering most upscalers will set you back a 100 euro or more…</p>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/717DSZBMR6L._AC_SL1000_.jpg"><img src="/tinkering/wp-content/uploads/2021/02/717DSZBMR6L._AC_SL1000_.jpg" width="881" height="946" srcset="/tinkering/wp-content/uploads/2021/02/717DSZBMR6L._AC_SL1000_-768x825.jpg 768w, /tinkering/wp-content/uploads/2021/02/717DSZBMR6L._AC_SL1000_.jpg 881w" sizes="(max-width: 840px) 92vw, 760px" alt="GBS 8200 board with VGA, component and power connectors" loading="lazy"></a></figure>
+<p>The minimum parts you will need:<br>
+1x GBS 8200 board <br>
+1x VGA to HDMI converter <br>
+1x NodeMCU EPS <br>
+1x 100R Resisitor <br>
+1x Female or Male SCART connector. <br>
+1x Good 5V power adapter</p>
+<p>To get an even better result you could add the following:<br>
+1x Si5351Clock generator<br>
+5x 10uF 0805 Ceramic capacitors</p>
+<p>At the project page on Github there is a <a href="https://github.com/ramapcsx2/gbs-control/wiki">wiki</a> that explains all the steps for building your own GBS 8200 Control. Below are some pictures of my build.</p>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0333-scaled-e1613071358642.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0333-scaled-e1613071358642-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0333-scaled-e1613071358642-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0333-scaled-e1613071358642-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0333-scaled-e1613071358642-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0333-scaled-e1613071358642-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="GBS 8200 board connected to a NodeMCU with a cable" loading="lazy"></a><figcaption>Complete GBS 8200 Control build</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0343-scaled-e1613071305928.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0343-scaled-e1613071305928-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0343-scaled-e1613071305928-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0343-scaled-e1613071305928-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0343-scaled-e1613071305928-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0343-scaled-e1613071305928-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Resistor soldered to the sync input next to the VGA connector" loading="lazy"></a><figcaption>100R resisitor</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0338-scaled-e1613071326572.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0338-scaled-e1613071326572-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0338-scaled-e1613071326572-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0338-scaled-e1613071326572-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0338-scaled-e1613071326572-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0338-scaled-e1613071326572-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="GBS 8200 board with three empty spots where the potentiometers were" loading="lazy"></a><figcaption>Potmeters removed</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0337-scaled-e1613071336613.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0337-scaled-e1613071336613-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0337-scaled-e1613071336613-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0337-scaled-e1613071336613-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0337-scaled-e1613071336613-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0337-scaled-e1613071336613-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Power and signal wires for the NodeMCU soldered to the GBS 8200" loading="lazy"></a><figcaption>NodeMCU connected</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0335-scaled-e1613071348550.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0335-scaled-e1613071348550-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0335-scaled-e1613071348550-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0335-scaled-e1613071348550-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0335-scaled-e1613071348550-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0335-scaled-e1613071348550-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Purple Si5351 clock generator board mounted on top of the large chip" loading="lazy"></a><figcaption>Si5351 Clock generator</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0346-scaled-e1613071287237.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0346-scaled-e1613071287237-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0346-scaled-e1613071287237-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0346-scaled-e1613071287237-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0346-scaled-e1613071287237-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0346-scaled-e1613071287237-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Short cable with a VGA plug, an audio socket and a SCART plug" loading="lazy"></a><figcaption>SCART to VGA cable</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/10/IMG_0339-scaled-e1613071315839.jpg"><img src="/tinkering/wp-content/uploads/2021/10/IMG_0339-scaled-e1613071315839-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/10/IMG_0339-scaled-e1613071315839-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/10/IMG_0339-scaled-e1613071315839-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/10/IMG_0339-scaled-e1613071315839-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/10/IMG_0339-scaled-e1613071315839-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Underside of the GBS 8200 with a bare HDMI converter and wires numbered 1 to 9" loading="lazy"></a><figcaption>Stripped VGA to HDMI converter connected directly to the board</figcaption></figure>
+</div>
+<p>*update to show the connections to the VGA2HDMI converter</p>
+<p>1 – 1.8v<br>
+2 – 3.3v<br>
+3 – Ground<br>
+4 – Red<br>
+5 – Green<br>
+6 – Blue<br>
+7 – H<br>
+8 – V<br>
+9 – audio</p>
+<div class="galerij twee">
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9952-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9952-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9952-225x300.jpg 225w, /tinkering/wp-content/uploads/2021/02/IMG_9952-768x1024.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9952-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2021/02/IMG_9952-1536x2048.jpg 1536w" sizes="(max-width: 840px) 46vw, 372px" alt="The converter on the back of the GBS 8200, with an HDMI cable plugged in" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_9953-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_9953-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2021/02/IMG_9953-225x300.jpg 225w, /tinkering/wp-content/uploads/2021/02/IMG_9953-768x1024.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_9953-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2021/02/IMG_9953-1536x2048.jpg 1536w" sizes="(max-width: 840px) 46vw, 372px" alt="The coloured wires between the converter and the GBS 8200 up close" loading="lazy"></a></figure>
+</div>
+<p>When you are finished building your GBS Control you can connect to it via wifi. SSID “gbscontrol” Password is “qqqqqqqq” When you are done open <a href="http://gbscontrol.local/">http://gbscontrol.local</a> in a browser and you will be greeted with the WebGUI.</p>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/68747470733a2f2f692e696d6775722e636f6d2f714f42354847622e706e67.png"><img src="/tinkering/wp-content/uploads/2021/02/68747470733a2f2f692e696d6775722e636f6d2f714f42354847622e706e67.png" width="1314" height="797" srcset="/tinkering/wp-content/uploads/2021/02/68747470733a2f2f692e696d6775722e636f6d2f714f42354847622e706e67-300x182.png 300w, /tinkering/wp-content/uploads/2021/02/68747470733a2f2f692e696d6775722e636f6d2f714f42354847622e706e67-768x466.png 768w, /tinkering/wp-content/uploads/2021/02/68747470733a2f2f692e696d6775722e636f6d2f714f42354847622e706e67-1024x621.png 1024w, /tinkering/wp-content/uploads/2021/02/68747470733a2f2f692e696d6775722e636f6d2f714f42354847622e706e67.png 1314w" sizes="(max-width: 840px) 92vw, 760px" alt="GBS Control web page with buttons for output resolution and preset slots" loading="lazy"></a></figure>
+<p>In the WebGUI, you can change all kinds of settings but to be honest for basic operating you probably don’t have to change anything.</p>
+<p>There are some quirks though, some people have a complaint about diagonal waves on the screen. When I’m close to the TV I can sometimes see them but when running around with Sonic they are not very noticeable. I tried changing the power brick but that didn’t change much. I also added the extra capacitors this made it slightly better. Then I started messing with the settings in the WebGUI and found that if I changed “HTotal++” in the “Development” menu the waves disappeared. If you get the value from the debug window you could change this in the source code and reprogram the NodeMCU but the waves were so minimal I didn’t even bother. See below for the result;</p>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0209-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0209-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0209-768x1024.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0209-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2021/02/IMG_0209-1536x2048.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Sonic and Tails chasing Dr. Robotnik on a TV screen" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/02/IMG_0097-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/02/IMG_0097-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/02/IMG_0097-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/02/IMG_0097-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/02/IMG_0097-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/02/IMG_0097-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Close-up of Sonic carried by Tails on a TV screen" loading="lazy"></a></figure>
+<p>Amazing isn’t it?! I never thought I would see such a pixel-perfect Sonic! On top of that it only adds 1 frame of lag! So it will not interfere with your gameplay. Another game I like to play is KLAX, it uses bright colors and when I played this with the Composite signal it would really be an eyesore but now it’s looking so goooooood 😎🍻</p>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2020/09/IMG_0456-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/09/IMG_0456-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/09/IMG_0456-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/09/IMG_0456-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/09/IMG_0456-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/09/IMG_0456-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="High score and credits screen over composite, with smeared text" loading="lazy"></a><figcaption>Composite</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/09/IMG_0473-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/09/IMG_0473-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/09/IMG_0473-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/09/IMG_0473-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/09/IMG_0473-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/09/IMG_0473-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="High score and credits screen over the component transcoder, with sharper text" loading="lazy"></a><figcaption>RGB 2 Component Trancoder</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/09/IMG_0465-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/09/IMG_0465-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/09/IMG_0465-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/09/IMG_0465-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/09/IMG_0465-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/09/IMG_0465-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="High score and credits screen over GBS Control, with sharp text and pixels" loading="lazy"></a><figcaption>GBS 8200 Control</figcaption></figure>
+</div>
+<p>If you want to know a bit more about the different video signals, take a look at the <a href="/tinkering/retro-gaming-choosing-composite-component-or-scart-rgb/">post</a> I wrote about it earlier. Also if you are curious about an even cheaper solution take a look at the RGB (SCART) to Component <a href="/tinkering/rgb-scart-to-component-transcoder/">transcoder</a>. Anyway 🍻 and happy gaming.</p>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/retro-gaming-choosing-composite-component-or-scart-rgb/">Composite, component or SCART</a><span>What the plugs do, and why waterfalls look different</span></li>
+<li><a href="/tinkering/rgb-scart-to-component-transcoder/">RGB SCART to component transcoder</a><span>Old consoles on a new TV for under 15 euros</span></li>
+<li><a href="/tinkering/nintendo-64-rgb-mod/">Nintendo 64 RGB mod</a><span>Which chip you have and which board fits it</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

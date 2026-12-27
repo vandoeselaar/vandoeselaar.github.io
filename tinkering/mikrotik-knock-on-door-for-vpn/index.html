@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mikrotik “knock on door” for VPN</title>
+<meta name="description" content="Keep the VPN ports closed until someone knocks twice">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/mikrotik-knock-on-door-for-vpn/">
+<meta property="og:title" content="Mikrotik “knock on door” for VPN">
+<meta property="og:description" content="Keep the VPN ports closed until someone knocks twice">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/mikrotik-knock-on-door-for-vpn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Mikrotik “knock on door” for VPN","description":"Keep the VPN ports closed until someone knocks twice","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/mikrotik-knock-on-door-for-vpn/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2016-11-13"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"MikroTik knock on door for VPN","item":"https://vandoeselaar.com/tinkering/mikrotik-knock-on-door-for-vpn/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">mikrotik knock on door for vpn</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Mikrotik “knock on door” for VPN</h1>
+<p class="intro">Keep the VPN ports closed until someone knocks twice</p>
+<p class="datum">Job van Doeselaar, <time datetime="2016-11-13">November 2016</time></p>
+</div>
+<div class="post">
+<p>As I try to make any network that I setup to be as much invisible as possible from the outside world. I thought about how to prevent people from trying to login to my VPN.<br>
+For instance when you setup an L2Tp/IPSEC VPN. The default ports used are 500 and 4500. So anyone could try and login and if they fail they know there is an active internet connection and probably a VPN server running. I don’t want that!<br>
+So why not close these ports for everybody but the people on the allowed list? This would give us a problem when using the VPN from a phone so I had to come up with a plan to add the unknown but allowed IP address to my allowed list.<br>
+So I made a Knock on door rule. It works like this; When you connect on the publicIP on a specific port e.g. 12345. Your IP is added to an address list for 10 seconds. If you connect again but now on port 54321 within those 10 seconds and your ip is on the first list, you’ll be added to the allowed list for 24 hours. Only the second list is allowed to connect to ports 500 and 4500.</p>
+<pre tabindex="0" role="region" aria-label="Code 1"><code>/ip firewall filter
+ add action=add-src-to-address-list address-list="knocking_stage_1" \
+ address-list-timeout=10s chain=input dst-port=12345 protocol=tcp
+ add action=add-src-to-address-list address-list="ALLOWED_4_VPN" address-list-timeout=1d \
+ chain=input dst-port=54321 protocol=tcp src-address-list="knocking_stage_1"
+ add action=drop chain=input dst-port=500,4500 protocol=udp src-address-list=!"ALLOWED_4_VPN"</code></pre>
+<p>You can knock on your virtual door several ways. You can use nmap, but if you use TCP then you could just use any browser: “https://router_ip_address:port_number/”<br>
+If you want to, you can use layer 7 to include some sort of password. If you are on a Mac or other Linux based OS you can send a “Knock on door”, with the following command;</p>
+<pre tabindex="0" role="region" aria-label="Code 2"><code>$ echo -n "SOME_TEXT_FOR_LAYER_7" &gt; /dev/udp/YOUR_VPN_IP/YOUR_PORT_NUMBER</code></pre>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/a-closer-look-at-zippyshare-direct-file-download-security/">Lazy hacker Sunday: a look at Zippyshare</a><span>A download button hidden behind a sum, solved with Python</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

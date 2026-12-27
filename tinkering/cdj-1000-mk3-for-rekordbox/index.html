@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDJ 1000 mk3 for Rekordbox</title>
+<meta name="description" content="The original MIDI conversion with an STM32">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/cdj-1000-mk3-for-rekordbox/">
+<meta property="og:title" content="CDJ 1000 mk3 for Rekordbox">
+<meta property="og:description" content="The original MIDI conversion with an STM32">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/cdj-1000-mk3-for-rekordbox/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2019/04/cdj-shifter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CDJ 1000 mk3 for Rekordbox","description":"The original MIDI conversion with an STM32","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/cdj-1000-mk3-for-rekordbox/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2019-04-24","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2019/04/cdj-shifter.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"CDJ 1000 mk3 for Rekordbox","item":"https://vandoeselaar.com/tinkering/cdj-1000-mk3-for-rekordbox/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">cdj 1000 mk3 for rekordbox</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>CDJ 1000 mk3 for Rekordbox</h1>
+<p class="intro">The original MIDI conversion with an STM32</p>
+<p class="datum">Job van Doeselaar, <time datetime="2019-04-24">April 2019</time></p>
+</div>
+<div class="post">
+<p><strong>2026:</strong> there is a newer project for this player: <a href="/tinkering/cdj-1000mkx/">the CDJ-1000MKX, with new firmware and a new main board</a>.</p>
+<p><strong>This project makes it possible to connect your (old) CDJ 1000 MK3 as a midi controller to Rekordbox. You will only have to connect 5 wires to your CDJ’s and the project is completely reversible if you want it to go back using CD’s. </strong></p>
+<p><strong>While I consider this an easy project, things could go wrong and you can damage your electronics! So do this project at your own risk!</strong></p>
+<p>Note that basic functions of using Rekordbox with CDJ 1000 can ben achieved with using timecode CD’s.</p>
+<p><strong>UPDATE 09-FEBRUARY-2021:</strong></p>
+<p><strong>Both the source and compiled HEX file are now up on <a href="https://github.com/vandoeselaar/CDJ-1000-mk3-for-Rekordbox" data-umami-event="GitHub CDJ-1000 mk3">Github</a><br>
+OLD DOWNLOAD (CSV &amp; HEX) -&gt; <a href="/tinkering/download/CDJ2MIDI_V1.zip" data-umami-event="Download CDJ2MIDI_V1.zip">CDJ2MIDI_V1.zip</a>
+<br>
+</strong></p>
+<p><strong> UPDATE 01-SEPTEMBER-2020:<br>
+</strong></p>
+<p>After going through my backups I’ve found an old source for this project. As I’m not planning to work on this in the near future feel free to download and use it. But be nice and be sure to mention Андрей Анацко and also me as project starters and link to this website. Cheers!</p>
+<p>The zip file contains the complete source, you can open it with Keil uVision 5 (project file is in the MDK-ARM folder).</p>
+<p>This project started when I found <a href="https://www.youtube.com/channel/UCA6XayxHQ-knm6hkCL-jbjw">Андрей Анацко</a> project to reverse engineering the SPI commands for the cdj1000 mk3. This project is found <a href="https://github.com/DjFix/spi-spy">on GitHub</a>. Be Sure to check out his CDJ new life project!</p>
+<p>Initially  I started this project using an Arduino to translate the CDJ SPI signal to MIDI commands. I got stuck and contacted Андрей Анацко to ask for his help. He was very kind to help me start this project. The project now uses a  STM32F429I-DISCOVERY. Total cost are around €60-80 for all the needed hardware.</p>
+<p>I worked on it for a few months and there are stil bugs in there so I do not consider this a finished project. As usual use this software at your own risk. I cannot be helt responsible for any damage to your equipment.</p>
+<p>If you feel you have a contribution or found a bug just let me know on YouTube. My time for this project is limited so please be patient for a response.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=00E6kYt_Sxk" data-video="00E6kYt_Sxk"><img src="/img/video-cdj-rekordbox.webp" width="1280" height="720" alt="CDJ 1000 mk3 controlling rekordbox on a laptop" loading="lazy"><span>Play video <small>loads YouTube</small></span></a></div>
+<h2>Controls</h2>
+<p>The CDJ controls are mostly the same except for:</p>
+<ul>
+<li>Jogmode Select = Slip mode</li>
+<li>MP3 Folder Search = browse up and down</li>
+<li>Eject = Load selected track</li>
+<li>MP3 Folder Search + Time Mode / Auto CUE = Windows switch (buggy)</li>
+<li>Textmode short press = 4 Loop</li>
+<li>Textmode long press = 8 Loop</li>
+<li>Unlock – Lock = Switch deck. Deck 1 becomes 3 Deck 2 Becomes 4</li>
+<li>Release Start = not used</li>
+<li>Hot Cue Green = Set</li>
+<li>Hot Cue Orange = Empty</li>
+<li>Recmode = Delete Hot Cue</li>
+</ul>
+<h2>Logic Level Shifter</h2>
+<p>First step is to build yourself 2 logic level shifters. You will need these (one for each CDJ) because the CDJ works at 5 volts and the stm32 at 3.3 volts. I suggest you build 2 small pcb’s, one for each CDJ.</p>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2019/04/cdj-shifter.jpg"><img src="/tinkering/wp-content/uploads/2019/04/cdj-shifter.jpg" width="962" height="637" srcset="/tinkering/wp-content/uploads/2019/04/cdj-shifter-300x199.jpg 300w, /tinkering/wp-content/uploads/2019/04/cdj-shifter-768x509.jpg 768w, /tinkering/wp-content/uploads/2019/04/cdj-shifter.jpg 962w" sizes="(max-width: 840px) 92vw, 760px" alt="Schematic of the SPI level shifter with a 74HC245 between the CDJ and the STM32" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/wiredia.png"><img src="/tinkering/wp-content/uploads/2019/04/wiredia.png" width="1000" height="838" srcset="/tinkering/wp-content/uploads/2019/04/wiredia-300x251.png 300w, /tinkering/wp-content/uploads/2019/04/wiredia-768x644.png 768w, /tinkering/wp-content/uploads/2019/04/wiredia.png 1000w" sizes="(max-width: 840px) 92vw, 760px" alt="Wiring diagram of the level shifter with the 74HC245, resistors and capacitors" loading="lazy"></a></figure>
+</div>
+<figure><a href="/tinkering/wp-content/uploads/2019/09/IMG_6004.jpg"><img src="/tinkering/wp-content/uploads/2019/09/IMG_6004-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/09/IMG_6004-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/09/IMG_6004-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/09/IMG_6004-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Solder side of the level shifter on prototype board" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/09/IMG_6005.jpg"><img src="/tinkering/wp-content/uploads/2019/09/IMG_6005-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/09/IMG_6005-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/09/IMG_6005-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/09/IMG_6005-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Component side of the level shifter with two 74HC245 chips" loading="lazy"></a></figure>
+<p>You will need;<br>
+2x 74HC245<br>
+6x ceramic 220pf<br>
+2x ceramic 1uF<br>
+6x 10 kOhm<br>
+2x 470 Ohm</p>
+<p>You will also need;</p>
+<p>STM32F429I-DISCOVERY and 2 CDJ 1000’s MK 3</p>
+<p>ground should be shared between your logic level shifter to the CDJ and the STM32.</p>
+<p>Connections to the top panel of the CDJ as in the photo’s below. 13. SCLK 14. SOUT 15. SIN 16. XCS and GND</p>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3863.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3863-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3863-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3863-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3863-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Five wires soldered to connector CN1001 on the top panel board of the CDJ" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3866.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3866-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3866-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3866-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3866-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Open CDJ 1000 mk3 with the top panel board and the jog wheel board" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/05/74HC245-Pinout-1.png"><img src="/tinkering/wp-content/uploads/2019/05/74HC245-Pinout-1.png" width="480" height="391" srcset="/tinkering/wp-content/uploads/2019/05/74HC245-Pinout-1-300x244.png 300w, /tinkering/wp-content/uploads/2019/05/74HC245-Pinout-1.png 480w" sizes="(max-width: 840px) 92vw, 760px" alt="Pinout of the 74HC245: pins 1 to 10 are DIR, A0 to A7 and GND, pins 11 to 20 are B7 to B0, OE and Vcc" loading="lazy"></a></figure>
+</div>
+<p>Connections to the stm32</p>
+<p>CDJ 2/4: PC2 SPI 2 MISO – PC3 SPI 2 MOSI – PB10 SPI 2 SCK – PB12 SPI 2 NSS</p>
+<p>CDJ 1/3: PA6 SPI1 MISO – PA7 SPI1 MOSI – PA5 SPI1 SCK – PA4 SPI1 NSS</p>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/stm32-connections.png"><img src="/tinkering/wp-content/uploads/2019/04/stm32-connections.png" width="596" height="562" srcset="/tinkering/wp-content/uploads/2019/04/stm32-connections-300x283.png 300w, /tinkering/wp-content/uploads/2019/04/stm32-connections.png 596w" sizes="(max-width: 840px) 92vw, 760px" alt="Pin diagram of the STM32F429 with the SPI and USB pins in use marked green" loading="lazy"></a></figure>
+<p><strong>Don’t forget to disconnect the main pcb from your CDJ so it will not interfere with the stm32. You don’t have to disconnect all cables. Just the one in the photo.</strong></p>
+<p>The main pcb is located under the metal plate at the bottom of your CDJ.<br>
+Before disconnecting make sure your cd-drive is unloaded.</p>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3862.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3862-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3862-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3862-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3862-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Main board of the CDJ with a hand holding the flat cable to disconnect" loading="lazy"></a></figure>
+<p><strong>All hardware is connected now, let’s continue with the software side.</strong></p>
+<ol>
+<li>Install Rekordbox (https://rekordbox.com/)</li>
+<li>Install stm32 cube programmer (https://www.st.com/en/development-tools/stm32cubeprog.html)</li>
+<li>Connect stm32 mini USB to your computer (windows will detect an USB drive)</li>
+<li>Run stm32 Cube programmer</li>
+<li>Use stm32 Cube programmer to download CDJ2MIDI_V1.HEX into your STM32 device</li>
+<li>Close program</li>
+<li>Disconnect mini usb</li>
+<li>Connect mini usb</li>
+<li>Open rekordbox</li>
+<li>When it is fully launched connect the stm32 micro USB to the computer.</li>
+<li>Rekordbox will regocnize PIONEER DDJ SX and ask you to install driver.</li>
+<li>After the installation is complete start your trial or use your license</li>
+<li>Configure your audio output (read sidenote at the end of this file)</li>
+<li>Go to MIDI in the upper right corner and select import</li>
+<li>Import the CDJ2MIDI_V1.CSV file</li>
+<li>Close rekordbox</li>
+<li>Disconnect mini usb and micro usb from your computer</li>
+</ol>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2019/04/import2.png"><img src="/tinkering/wp-content/uploads/2019/04/import2.png" width="1367" height="766" srcset="/tinkering/wp-content/uploads/2019/04/import2-300x168.png 300w, /tinkering/wp-content/uploads/2019/04/import2-768x430.png 768w, /tinkering/wp-content/uploads/2019/04/import2-1024x574.png 1024w, /tinkering/wp-content/uploads/2019/04/import2.png 1367w" sizes="(max-width: 840px) 92vw, 760px" alt="MIDI setting window in Rekordbox with the imported functions" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/import1.png"><img src="/tinkering/wp-content/uploads/2019/04/import1.png" width="1365" height="761" srcset="/tinkering/wp-content/uploads/2019/04/import1-300x167.png 300w, /tinkering/wp-content/uploads/2019/04/import1-768x428.png 768w, /tinkering/wp-content/uploads/2019/04/import1-1024x571.png 1024w, /tinkering/wp-content/uploads/2019/04/import1.png 1365w" sizes="(max-width: 840px) 92vw, 760px" alt="Rekordbox asking whether to save the current MIDI settings before the import" loading="lazy"></a></figure>
+</div>
+<h2>Connecting to Recordbox</h2>
+<p>All your software is now setup</p>
+<ol>
+<li>Connect your CDJ to STM32</li>
+<li>Power up you CDJ’s as usual</li>
+<li>You should see the POWER ON message on your CDJ display</li>
+<li>You now have to connect the mini usb from the stm32 to an USB charger, it is only needed for power.</li>
+</ol>
+<p>If you did this correctly (you’ll have about 10 to 20 seconds) your CDJ should be powered and LED’s will light up. If not you’ll get an error code E-8709. Disconnect the stm32 from the computer power down your CDJ’s and try again from step 1.</p>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3941.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3941-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3941-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3941-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3941-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="CDJ 1000 mk3 with lit buttons and POWER ON in the display" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3940.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3940-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3940-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3940-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3940-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="CDJ 1000 mk3 with error code E-8709 in the display" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3939.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3939-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3939-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3939-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3939-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="CDJ 1000 mk3 with POWER ON in the display and the buttons still dark" loading="lazy"></a></figure>
+</div>
+<ol>
+<li>When your CDJ’s are up and running. Launch recordbox.</li>
+<li>When Rekordbox is fully launched connect the micro usb of the STM32 to your computer</li>
+<li>Pioneer will give a notification in the left bottom corner the pioneer ddj-sx is connected.</li>
+<li>You can now use the CDJ to control recordbox.</li>
+</ol>
+<p><strong>Sidenote;</strong><br>
+I assume you know how to configure your audio interface to connect separate channels to your external mixer. If you don’t have an audio interface and want to use your build in headphone or line out. Do the following;</p>
+<ol>
+<li>Start rekordbox</li>
+<li>Go to preferences</li>
+<li>Go to audio</li>
+<li>Select “built-in audio”</li>
+<li>Scroll down and select “external”</li>
+<li>Set output channel Deck 1, Left and Right to Output 1</li>
+<li>Set output channel Deck 2, Left and Right to Output 2</li>
+</ol>
+<p>This is mono but you’ll be able to actually mix on your external mixer.</p>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/cdj-1000mkx/">CDJ-1000MKX</a><span>New firmware and main board for a 2006 player</span></li>
+<li><a href="/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">Connect CDJ 1000 mk3 SPI to Arduino</a><span>Read every button with five wires</span></li>
+<li><a href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a><span>What a CDJ does when you let go of the wheel</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

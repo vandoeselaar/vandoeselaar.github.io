@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating a Direct ScummVM Launcher for Full Throttle on Nintendo Switch</title>
+<meta name="description" content="Start the game from the Switch home screen">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/creating-a-direct-scummvm-launcher-for-full-throttle-on-nintendo-switch/">
+<meta property="og:title" content="Creating a Direct ScummVM Launcher for Full Throttle on Nintendo Switch">
+<meta property="og:description" content="Start the game from the Switch home screen">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/creating-a-direct-scummvm-launcher-for-full-throttle-on-nintendo-switch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Creating a Direct ScummVM Launcher for Full Throttle on Nintendo Switch","description":"Start the game from the Switch home screen","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/creating-a-direct-scummvm-launcher-for-full-throttle-on-nintendo-switch/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2025-11-21","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"A direct ScummVM launcher for Full Throttle","item":"https://vandoeselaar.com/tinkering/creating-a-direct-scummvm-launcher-for-full-throttle-on-nintendo-switch/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">a direct scummvm launcher for full throttle</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Creating a Direct ScummVM Launcher for Full Throttle on Nintendo Switch</h1>
+<p class="intro">Start the game from the Switch home screen</p>
+<p class="datum">Job van Doeselaar, <time datetime="2025-11-21">November 2025</time></p>
+</div>
+<div class="post">
+<p>I’ve been replaying <strong>Full Throttle</strong>, one of the classic ’90s point-and-click adventures. The game runs well through ScummVM on Nintendo Switch, but launching it through the Homebrew Menu each time becomes tedious:<br>
+Album → Homebrew Menu → ScummVM → select game.</p>
+<p>I wanted a quicker, cleaner workflow — ideally a <strong>forwarder</strong> that appears directly on the Switch home screen and launches Full Throttle immediately.</p>
+<figure><a href="/tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D.jpg"><img src="/tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D.jpg" width="1280" height="720" srcset="/tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D-300x169.jpg 300w, /tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D-768x432.jpg 768w, /tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D-1024x576.jpg 1024w, /tinkering/wp-content/uploads/2025/11/2025112120061100-57B4628D2267231D57E0FC1078C0596D.jpg 1280w" sizes="(max-width: 840px) 92vw, 760px" alt="Switch home screen with the Full Throttle icon selected between other games" loading="lazy"></a></figure>
+<p>This post describes the simple custom NRO I built to auto-start ScummVM with the correct arguments, plus the steps to generate an NSP forwarder that places the launcher on the main Switch menu.</p>
+<p>So I really like my retro games and started to replay full throttle. It’s a great point and click adventure from the 90’s.</p>
+<p>But I find it annoying to first start the hombres launcher via the album icon and then starting scummvm en loading the game. I want a forwarder for my game from the main switch menu.</p>
+<p>How it works</p>
+<p>The goal is straightforward:</p>
+<ol>
+<li>Boot a tiny NRO that immediately launches ScummVM.</li>
+<li>Pass the correct parameters so ScummVM loads <strong>Full Throttle</strong> directly.</li>
+<li>Package an NSP forwarder that points to your NRO.</li>
+</ol>
+<p>Your NRO does only one thing:<br>
+<strong>call <code>envSetNextLoad()</code> to load the real ScummVM binary with the right arguments.</strong></p>
+<p>This avoids modifying ScummVM itself and keeps your setup clean.</p>
+<h2>Source code for the launcher</h2>
+<pre tabindex="0" role="region" aria-label="Code 1"><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;switch.h&gt;
+#include &lt;unistd.h&gt;
+
+int main(int argc, char* argv[])
+{
+    consoleInit(NULL);
+    
+    const char* scummvm_dir = "sdmc:/switch/scummvm/";
+    const char* nro_path = "sdmc:/switch/scummvm/scummvm.nro";
+    
+    // cwd ScummVM directory
+    chdir(scummvm_dir);
+    
+    const char* args[] = {
+        "scummvm",
+        "--fullscreen",
+        "--auto-detect",
+        "--gui-theme=scummmodern",
+        "ft",  // Full Throttle game ID
+        NULL
+    };
+    
+    char arg_string[512] = {0};
+    for (int i = 1; args[i] != NULL; i++) {
+        if (i &gt; 1) strcat(arg_string, " ");
+        strcat(arg_string, args[i]);
+    }
+    
+    consoleUpdate(NULL);
+    
+    envSetNextLoad(nro_path, arg_string);
+    
+    consoleExit(NULL);
+    return 0;
+}</code></pre>
+<p>This code autostarts ScummVM in fullscreen mode, applies the modern theme, auto-detects the engine, and launches the <strong>ft</strong> target (Full Throttle).</p>
+<h2>Example project structure</h2>
+<p>A minimal layout for this setup looks like:</p>
+<pre tabindex="0" role="region" aria-label="Code 2"><code>project-root/
+│
+├── source/
+│   └── main.c
+│
+├── Makefile
+├── bg.h        (optional: if you add a background or theme)
+└── build/      (created by make)</code></pre>
+<p>On the SD card, ScummVM should be located here:</p>
+<pre tabindex="0" role="region" aria-label="Code 3"><code>sdmc:/switch/scummvm/scummvm.nro
+sdmc:/switch/scummvm/...</code></pre>
+<p>The launcher expects this path unless you update the constants at the top of <code>main.c</code>.</p>
+<h2>Building with Docker</h2>
+<p>You can compile the launcher using the same devkitA64 Docker workflow as other Switch homebrew projects.</p>
+<p>Run this inside your project directory:</p>
+<pre tabindex="0" role="region" aria-label="Code 4"><code>docker run --rm \
+  -v "$(pwd)":/project \
+  -w /project \
+  devkitpro/devkita64 \
+  bash -lc "source /etc/profile.d/devkit-env.sh &amp;&amp; make clean &amp;&amp; make"</code></pre>
+<p>When the build finishes, the NRO will be placed at:</p>
+<pre tabindex="0" role="region" aria-label="Code 5"><code>./launcher.nro</code></pre>
+<p>(or whatever you named it in the Makefile).</p>
+<p>Copy the resulting file to your SD card under:</p>
+<p>sdmc:/switch/fullthrottle-forwarder/</p>
+<h2>Creating the home screen forwarder</h2>
+<p>With the NRO ready, you can generate a proper Switch home-menu icon using the online NSP forwarder tool:</p>
+<p><a href="https://nsp-forwarder.n8.io">https://nsp-forwarder.n8.io</a></p>
+<p>Steps:</p>
+<ol>
+<li>Upload your compiled NRO.</li>
+<li>Provide an icon (JPEG/PNG).</li>
+<li>Download the generated NSP.</li>
+<li>Install the NSP with your usual homebrew installer.</li>
+</ol>
+<p>This places your custom Full Throttle launcher directly on the Nintendo Switch home screen.</p>
+<h2>Result</h2>
+<p>Launching Full Throttle now becomes a single tap from the home menu — no Homebrew Menu, no navigation inside ScummVM.</p>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/modifying-reset-parental-controls-for-nintendo-switch-to-remove-the-pin/">Reset Parental Controls for Nintendo Switch</a><span>Recompiled, with touch and an always-visible PIN</span></li>
+<li><a href="/tinkering/splash-video-for-xbmc4gamers/">Splash video for XBMC4Gamers</a><span>A burning Xbox logo as a start-up film, made with free software</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

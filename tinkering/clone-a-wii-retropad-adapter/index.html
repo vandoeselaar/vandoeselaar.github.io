@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clone a Wii Retropad Adapter</title>
+<meta name="description" content="Original controllers on the Wii">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/clone-a-wii-retropad-adapter/">
+<meta property="og:title" content="Clone a Wii Retropad Adapter">
+<meta property="og:description" content="Original controllers on the Wii">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/clone-a-wii-retropad-adapter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2019/01/schematics_v21-1.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Clone a Wii Retropad Adapter","description":"Original controllers on the Wii","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/clone-a-wii-retropad-adapter/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2019-01-14","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2019/01/schematics_v21-1.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Clone a Wii Retropad adapter","item":"https://vandoeselaar.com/tinkering/clone-a-wii-retropad-adapter/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">clone a wii retropad adapter</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Clone a Wii Retropad Adapter</h1>
+<p class="intro">Original controllers on the Wii</p>
+<p class="datum">Job van Doeselaar, <time datetime="2019-01-14">January 2019</time></p>
+</div>
+<div class="post">
+<p>While playing Mario 64 on the Wii with a gamecube controller I was wishing to play with the original controller. Just like when I play a game of Sonic The Hedgehog I really want an original Sega Genesis/Megadrive controller. The Wii-mote just isn’t good enough for a real retro experience!</p>
+<p>So I started a search on the usual search engine, and found the company called Raphnet Technologies. They make all kind of adapters, but that means I would have to buy multiple adapters…</p>
+<p>I searched some more to see if somebody already attempted the same and I found one! Bruno successfully created the Wii Retropad Adapter and the best thing he made the source available! Yihaa!</p>
+<p>Download the <a href="https://github.com/bootsector/wii-retropad-adapter">source</a>. If you would like to just buy one you can do so at Bruno’s <a href="http://www.brunofreitas.com">website</a></p>
+<p>The following is what I did to build a Wii Retropad Adapter myself:</p>
+<p>I made a lot of mistakes in the process, I will not go into that here;</p>
+<p>what you will need;</p>
+<p>Hardware: <br>
+1x USBASP AVR Programmer <br>
+1x Arduino Pro Mini 8Mhz 3.3V</p>
+<p>Software: <br>
+WinAVR <br>
+ArduinoIDE (for AVRdude)</p>
+<p>Some wires to connect everything, If you are planning to build different adapter cables I recommend using a DB9 Male connector and female DB9 connectors for the adapter cables and of course a PCB to mount everything.</p>
+<p>If you like to tinker even further (like I do) you can edit the source to use your favourite controller for other games. For instance I changed the source code to use the N64 controller with Mario Kart Wii. When I connect the N64 controller adapter with D-pad Down pressed. It will map Z to “use item” and C-down becomes jump/trick/wheelie. Just imagine how much time you can improve on your time trials!</p>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2019/01/schematics_v21-1.png"><img src="/tinkering/wp-content/uploads/2019/01/schematics_v21-1.png" width="1545" height="1065" srcset="/tinkering/wp-content/uploads/2019/01/schematics_v21-1-300x207.png 300w, /tinkering/wp-content/uploads/2019/01/schematics_v21-1-768x529.png 768w, /tinkering/wp-content/uploads/2019/01/schematics_v21-1-1024x706.png 1024w, /tinkering/wp-content/uploads/2019/01/schematics_v21-1.png 1545w" sizes="(max-width: 840px) 92vw, 760px" alt="Schematic of the Retropad adapter, version 2.1, with the microcontroller, Wii connector and DB9 connector" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3075-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3075-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3075-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3075-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3075-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3075-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Underside of an Arduino Pro Mini with two resistors soldered on" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3076-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3076-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3076-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3076-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3076-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3076-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Copper side of the prototype board with the DB9 connector soldered on" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3077-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3077-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3077-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3077-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3077-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3077-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Breadboard with the Arduino and the cut Wii cable connected for a test" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3078-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3078-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3078-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3078-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3078-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3078-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Arduino Pro Mini with a green and a yellow wire soldered to the resistors" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3080-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3080-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3080-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3080-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3080-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3080-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Paper clips cut into U shapes" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3081-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3081-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3081-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3081-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3081-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3081-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Arduino on the prototype board with the DB9 connector and the Wii cable" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3082-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3082-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3082-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3082-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3082-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3082-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="The Wii cable held to the board with a metal clamp" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3083-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3083-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3083-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3083-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3083-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3083-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Side of the adapter with the clamped cable and the soldered wires" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3084-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3084-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3084-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3084-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3084-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3084-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="The adapter with a DB9 breakout connector and test wires plugged in" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3085-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3085-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3085-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3085-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3085-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3085-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="The adapter between a Wii remote and a yellow Nintendo 64 plug with test wires" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3088-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3088-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3088-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3088-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3088-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3088-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Yellow Nintendo 64 plug with a green, an orange and a red LED in its contacts" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3090-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3090-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3090-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3090-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3090-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3090-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Copper side of the adapter with the DB9 breakout board attached" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_3091-1.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_3091-1-1568x1176.jpg" width="1568" height="1176" srcset="/tinkering/wp-content/uploads/2019/01/IMG_3091-1-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_3091-1-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_3091-1-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2019/01/IMG_3091-1-1568x1176.jpg 1568w" sizes="(max-width: 840px) 92vw, 760px" alt="Copper side of the finished adapter with its wiring" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/01/IMG_4324-2.jpg"><img src="/tinkering/wp-content/uploads/2019/01/IMG_4324-2-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/01/IMG_4324-2-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/01/IMG_4324-2-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/01/IMG_4324-2-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="The finished adapter with Sega, Nintendo 64 and Super Nintendo controllers and their plugs" loading="lazy"></a></figure>
+</div>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/nintendo-64-rgb-mod/">Nintendo 64 RGB mod</a><span>Which chip you have and which board fits it</span></li>
+<li><a href="/tinkering/gamecube-repair-modding/">Shuriken Attack for the GameCube</a><span>A tiny home-made board that starts the console from an SD card</span></li>
+<li><a href="/tinkering/clone-yourself-a-genmdm/">Clone yourself a GenMDM</a><span>Play the Mega Drive sound chip over MIDI</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

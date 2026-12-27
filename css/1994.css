@@ -1,0 +1,42 @@
+@layer basis {
+body{margin:0;background:#F3F3F3}
+a{color:#0000CC}a:hover{color:#CC0000}
+.vlak{background-image:url(../img/tex94.jpg)}
+.k{width:94%;max-width:760px;margin:0 auto 28px;box-sizing:border-box;border:2px solid #0000BB;border-spacing:0;background:#FFFFFF;text-align:left}
+.k td,.k th{padding:14px;vertical-align:top}
+.g td,.g th{border:1px solid #9999CC;padding:12px}
+h2{font-size:26px;color:#0000BB;margin:36px 0 14px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px}
+hr{width:60%;margin:30px auto}
+a:focus-visible,button:focus-visible{outline:3px solid #000000;outline-offset:2px;box-shadow:0 0 0 8px #FFFFFF}
+.skip{position:absolute;left:-9999px;top:0;z-index:9;background:#FFFFFF;padding:12px 20px}.skip:focus{left:0}
+@keyframes loop{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.loop{animation:loop 18s linear infinite}
+@media (prefers-reduced-motion:reduce){.loop{animation:none}}
+@media (max-width:560px){.g[role] td{display:block;width:auto!important}}
+}
+
+.oud-div-1{font-family: 'Times New Roman', Times, serif; font-size: 17px; line-height: 1.35; color: #000000; text-align: center; overflow: hidden; padding-bottom: 40px}
+.oud-header-1{background: #FFFF00; position: relative; height: 28px; line-height: 28px; overflow: hidden; text-align: left}
+.oud-div-2{animation-play-state: running; display: inline-block; white-space: nowrap; font-weight: bold; color: #E00000; padding-left: 20px}
+.oud-main-1{outline: none}
+.oud-img-1{display: block; margin: 8px auto 0; width: 200px; height: 212px}
+.oud-h1-1{margin: 12px 0 10px; font-size: 36px; color: #0000BB}
+.oud-nav-1{margin-bottom: 28px; line-height: 2}
+.oud-td-1{width: 100%; text-align: center; font-family: 'Courier New', Courier, monospace; font-size: 16px; line-height: 19px}
+.oud-td-2{width: 100%}
+.oud-p-1{margin: 0}
+.oud-th-1{width: 34%}
+.oud-td-3{width: 66%}
+.oud-td-4{width: 50%}
+.oud-td-5{width: 34%; text-align: center}
+.oud-img-2{display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border: 2px solid #0000BB; box-sizing: border-box; image-rendering: pixelated}
+.oud-td-6{text-align: center}
+.oud-td-7{width: 33%}
+.oud-img-3{display: block; margin: 0 auto; width: 130px; height: 88px}
+.oud-p-2{margin: 4px 0 14px}
+.oud-p-3{line-height: 2}
+.oud-p-4{font-size: 14px}
+.oud-p-5{font-size: 14px; font-style: italic}
+.oud-p-6{font-size: 14px; margin: 0}

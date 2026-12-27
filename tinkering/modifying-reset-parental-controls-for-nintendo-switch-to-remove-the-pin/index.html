@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modifying “Reset Parental Controls” for Nintendo Switch (to remove the PIN)</title>
+<meta name="description" content="Recompiled, with touch and an always-visible PIN">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/modifying-reset-parental-controls-for-nintendo-switch-to-remove-the-pin/">
+<meta property="og:title" content="Modifying “Reset Parental Controls” for Nintendo Switch (to remove the PIN)">
+<meta property="og:description" content="Recompiled, with touch and an always-visible PIN">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/modifying-reset-parental-controls-for-nintendo-switch-to-remove-the-pin/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2025/11/example.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Modifying “Reset Parental Controls” for Nintendo Switch (to remove the PIN)","description":"Recompiled, with touch and an always-visible PIN","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/modifying-reset-parental-controls-for-nintendo-switch-to-remove-the-pin/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2025-11-21","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2025/11/example.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Reset Parental Controls for Nintendo Switch","item":"https://vandoeselaar.com/tinkering/modifying-reset-parental-controls-for-nintendo-switch-to-remove-the-pin/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">reset parental controls for nintendo switch</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Modifying “Reset Parental Controls” for Nintendo Switch (to remove the PIN)</h1>
+<p class="intro">Recompiled, with touch and an always-visible PIN</p>
+<p class="datum">Job van Doeselaar, <time datetime="2025-11-21">November 2025</time></p>
+</div>
+<div class="post">
+<p>Used Nintendo Switch systems often come with a parental-control PIN still enabled. There are homebrew utilities that reveal this PIN, but compatibility varies between firmware versions and older builds don’t always behave as expected. This post documents how I recompiled <strong>Reset Parental Controls</strong>, why the prebuilt binary didn’t work for me, and how I extended the project with a background image, touch input, and an always-visible PIN.</p>
+<p>These notes are intended for anyone maintaining their own Switch homebrew builds or experimenting with devkitA64.</p>
+<pre tabindex="0" role="region" aria-label="Code 1"><code>docker run --rm \
+  -v "$(pwd)":/project \
+  -w /project \
+  devkitpro/devkita64 \
+  bash -lc "source /etc/profile.d/devkit-env.sh &amp;&amp; make clean &amp;&amp; make"</code></pre>
+<p>After a successful build, the resulting file<br>
+<code>reset_parental_controls.nro</code><br>
+appears in the project root. Copy it to your SD card, launch it via the Homebrew Menu, and it runs as expected.</p>
+<h2>When the precompiled build doesn’t behave</h2>
+<p>The tool I downloaded should have displayed the PIN when pressing <strong>ZL</strong>, but nothing appeared. Instead of testing more binaries, I decided to compile the project myself. A fresh build solved the issue immediately. That gave me an excuse to explore the codebase and add a few small features:</p>
+<ul>
+<li>a custom background</li>
+<li>basic touch-screen interaction</li>
+<li>permanently visible PIN text</li>
+</ul>
+<p>The project is minimal, so extending it is straightforward once the build environment is running.</p>
+<h2>Building the project with Docker</h2>
+<p>For compilation I used the same setup I previously relied on for MegaDrive/Genesis work: a Docker container running <strong>devkitA64</strong>. This avoids installing the toolchain directly on the host system and keeps environments reproducible.</p>
+<p>Build command:</p>
+<pre tabindex="0" role="region" aria-label="Code 2"><code>docker run --rm \
+  -v "$(pwd)":/project \
+  -w /project \
+  devkitpro/devkita64 \
+  bash -lc "source /etc/profile.d/devkit-env.sh &amp;&amp; make clean &amp;&amp; make"</code></pre>
+<p>After compilation, the resulting file: reset_parental_controls.nro is placed in the project root. Copy it to the SD card and launch it through the Homebrew Menu.</p>
+<figure><a href="/tinkering/wp-content/uploads/2025/11/example.png"><img src="/tinkering/wp-content/uploads/2025/11/example.png" width="1280" height="720" srcset="/tinkering/wp-content/uploads/2025/11/example-300x169.png 300w, /tinkering/wp-content/uploads/2025/11/example-768x432.png 768w, /tinkering/wp-content/uploads/2025/11/example-1024x576.png 1024w, /tinkering/wp-content/uploads/2025/11/example.png 1280w" sizes="(max-width: 840px) 92vw, 760px" alt="Reset Parental Controls 1.2.1 on the Switch, with menu options to set, delete or show the PIN" loading="lazy"></a></figure>
+<h3>Embedding a background image</h3>
+<p>To include a background, I chose to embed it directly as a <code>.h</code> file. For a simple project like this, embedding avoids additional file-loading code and guarantees the asset is always available.</p>
+<p>The process:</p>
+<ol>
+<li>Convert the JPEG image to raw binary using a Python script</li>
+<li>Convert the binary into a C header using <code>xxd</code></li>
+</ol>
+<pre tabindex="0" role="region" aria-label="Code 3"><code>#!/usr/bin/env python3
+"""
+JPG/PNG to Binary Converter for Nintendo Switch
+Converts image to RGB565 raw binary data for xxd embedding
+"""
+
+from PIL import Image
+import sys
+import os
+
+def rgb888_to_rgb565(r, g, b):
+    """Convert 24-bit RGB to 16-bit RGB565"""
+    r5 = (r &gt;&gt; 3) &amp; 0x1F
+    g6 = (g &gt;&gt; 2) &amp; 0x3F
+    b5 = (b &gt;&gt; 3) &amp; 0x1F
+    return (r5 &lt;&lt; 11) | (g6 &lt;&lt; 5) | b5
+
+def convert_image_to_binary(input_path, output_path):
+    """Convert image to binary RGB565 file"""
+    
+    print(f"📷 Loading image: {input_path}")
+    
+    try:
+        img = Image.open(input_path)
+    except Exception as e:
+        print(f"Error loading image: {e}")
+        return False
+    
+    # Convert to RGB if needed
+    if img.mode != 'RGB':
+        print(f"   Converting from {img.mode} to RGB...")
+        img = img.convert('RGB')
+    
+    width, height = img.size
+    print(f"   Resolution: {width}x{height}")
+    
+    # Check if 1280x720
+    if width != 1280 or height != 720:
+        print(f"Warning: Image is not 1280x720, resizing...")
+        img = img.resize((1280, 720), Image.Resampling.LANCZOS)
+        width, height = 1280, 720
+    
+    # Convert to RGB565
+    print("🔄 Converting to RGB565 format...")
+    pixels = list(img.getdata())
+    
+    # Write binary file
+    print(f"💾 Writing binary to: {output_path}")
+    
+    with open(output_path, 'wb') as f:
+        for i, (r, g, b) in enumerate(pixels):
+            rgb565 = rgb888_to_rgb565(r, g, b)
+            # Write as little-endian (Switch is little-endian)
+            f.write(bytes([rgb565 &amp; 0xFF, (rgb565 &gt;&gt; 8) &amp; 0xFF]))
+            
+            if (i + 1) % 10000 == 0:
+                print(f"   Progress: {(i + 1) / len(pixels) * 100:.1f}%", end='\r')
+    
+    print(f"   Progress: 100.0%")
+    
+    file_size = os.path.getsize(output_path)
+    print(f"Done! Generated {output_path} ({file_size/1024:.1f} KB)")
+    
+    return True, width, height
+
+def generate_build_instructions(bin_filename, array_name="background_image"):
+    """Generate instructions for using xxd"""
+    
+    header_name = array_name + ".h"
+    
+    instructions = f"""
+================================================================
+           BUILD INSTRUCTIONS FOR YOUR PROJECT                
+================================================================
+
+STEP 1: Generate C header with xxd
+----------------------------------------------------------------
+Run this command in your terminal:
+
+    xxd -i {bin_filename} &gt; {header_name}
+
+This creates a C header file with the embedded binary data.
+
+STEP 2: Fix the variable name (important!)
+----------------------------------------------------------------
+xxd creates ugly variable names with underscores. Open {header_name}
+and replace:
+
+    unsigned char {bin_filename.replace('.', '_')}[]
+    
+with:
+
+    const unsigned char {array_name}_data[]
+
+Also replace:
+
+    unsigned int {bin_filename.replace('.', '_')}_len
+    
+with:
+
+    const unsigned int {array_name}_len
+
+STEP 3: Add defines to the header
+----------------------------------------------------------------
+Add these lines at the top of {header_name} (after the comments):
+
+    #ifndef {array_name.upper()}_H
+    #define {array_name.upper()}_H
+    
+    #define {array_name.upper()}_WIDTH 1280
+    #define {array_name.upper()}_HEIGHT 720
+    
+And at the bottom add:
+
+    #endif // {array_name.upper()}_H
+
+STEP 4: Include in your project
+----------------------------------------------------------------
+In your main.c:
+
+    #include "{header_name}"
+
+RESULT:
+----------------------------------------------------------------
+You'll have access to:
+    - const unsigned char {array_name}_data[]     // The pixel data
+    - const unsigned int {array_name}_len         // Size in bytes
+    - {array_name.upper()}_WIDTH                   // 1280
+    - {array_name.upper()}_HEIGHT                  // 720
+
+TIP: Add {bin_filename} to your .gitignore if using git
+"""
+    
+    return instructions
+
+def main():
+    if len(sys.argv) &lt; 2:
+        print("Usage: python jpg_to_binary.py &lt;input.jpg&gt; [output.bin] [array_name]")
+        print("\nExample:")
+        print("  python jpg_to_binary.py background.jpg")
+        print("  python jpg_to_binary.py background.jpg bg.bin")
+        print("  python jpg_to_binary.py background.jpg bg.bin my_background")
+        sys.exit(1)
+    
+    input_path = sys.argv[1]
+    
+    if not os.path.exists(input_path):
+        print(f"Error: File not found: {input_path}")
+        sys.exit(1)
+    
+    # Default output name
+    output_path = sys.argv[2] if len(sys.argv) &gt; 2 else "background.bin"
+    array_name = sys.argv[3] if len(sys.argv) &gt; 3 else "background_image"
+    
+    print("=" * 60)
+    print("🎮 Nintendo Switch - Image to Binary Converter")
+    print("=" * 60)
+    
+    success, width, height = convert_image_to_binary(input_path, output_path)
+    
+    if success:
+        print(generate_build_instructions(output_path, array_name))
+        
+        # Create a quick reference file
+        ref_file = output_path.replace('.bin', '_build.txt')
+        with open(ref_file, 'w', encoding='utf-8') as f:
+            f.write(generate_build_instructions(output_path, array_name))
+        print(f"Instructions saved to: {ref_file}")
+    else:
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()</code></pre>
+<p>Commands used:</p>
+<pre tabindex="0" role="region" aria-label="Code 4"><code>python .\convert2.py bg.jpg bg.bin my_background</code></pre>
+<pre tabindex="0" role="region" aria-label="Code 5"><code>xxd -i bg.bin &gt; bg.h</code></pre>
+<p>The resulting header can be included directly in the source and drawn during rendering.</p>
+<h2>Adding touch support and always-visible PIN</h2>
+<p>The built-in HID functions in libnx make basic touch input easy to implement. Keeping the PIN visible simply required moving the print routine outside the event handler so it updates every frame. Neither modification is complex, but both make the tool more convenient to use on a handheld device.</p>
+<h2>Source code</h2>
+<p>My updated fork, including all changes described above, is available here: <a href="https://github.com/vandoeselaar/Reset-Parental-Controls-NX">https://github.com/vandoeselaar/Reset-Parental-Controls-NX</a></p>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/creating-a-direct-scummvm-launcher-for-full-throttle-on-nintendo-switch/">A direct ScummVM launcher for Full Throttle</a><span>Start the game from the Switch home screen</span></li>
+<li><a href="/tinkering/a-closer-look-at-zippyshare-direct-file-download-security/">Lazy hacker Sunday: a look at Zippyshare</a><span>A download button hidden behind a sum, solved with Python</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

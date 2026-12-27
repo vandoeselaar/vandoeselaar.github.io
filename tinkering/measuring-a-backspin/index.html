@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I measured a backspin, then ignored the numbers</title>
+<meta name="description" content="What a CDJ does when you let go of the wheel">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/measuring-a-backspin/">
+<meta property="og:title" content="I measured a backspin, then ignored the numbers">
+<meta property="og:description" content="What a CDJ does when you let go of the wheel">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/measuring-a-backspin/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/img/og-spin.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I measured a backspin, then ignored the numbers","description":"What a CDJ does when you let go of the wheel","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/measuring-a-backspin/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2026-12-01","image":"https://vandoeselaar.com/img/og-spin.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"I measured a backspin, then ignored the numbers","item":"https://vandoeselaar.com/tinkering/measuring-a-backspin/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">i measured a backspin, then ignored the numbers</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<section class="section-2">
+<div class="div-23">
+<h1 class="h1-5">I MEASURED A BACKSPIN, THEN IGNORED THE NUMBERS</h1>
+<p class="p-10">I clocked how a newer player does it and copied that into my own firmware. The version I kept uses almost none of it.</p>
+<p class="p-11">Job van Doeselaar, <time datetime="2026-12">December 2026</time></p>
+</div>
+<a class="foto" href="/img/foto-spin.webp" aria-label="Open original photo: Close-up of the round display in the jog wheel of a CDJ-1000 mk3, with the word Vinyl in the centre"><img class="echt img-3" src="/img/foto-spin.webp" srcset="/img/foto-spin-700.webp 700w, /img/foto-spin-1200.webp 1200w, /img/foto-spin.webp 1475w" sizes="(max-width: 900px) 100vw, 50vw" width="1475" height="1092" alt="" loading="lazy"><img class="riso img-10" src="/img/spin.webp" srcset="/img/spin-700.webp 700w, /img/spin.webp 1200w" sizes="50vw" width="1200" height="888" alt="Close-up of the round display in the jog wheel of a CDJ-1000 mk3, with the word Vinyl in the centre" fetchpriority="high"><span class="chip" aria-hidden="true">original photo</span></a>
+</section>
+<div class="div-27">
+<p class="p-3">In a backspin you throw the platter backwards and take your hand off. The track shoots into reverse, slows down and drops back to normal speed. On vinyl, physics does all the work.</p>
+<p class="p-3">On the <a href="/tinkering/cdj-1000mkx/">CDJ-1000MKX</a>, my rebuilt Pioneer CDJ-1000 mk3, I had to write it myself.</p>
+
+<h2 class="h2-4">Clocking the real thing</h2>
+<p class="p-3">I own a CDJ-2000NXS, so that became my reference. With both vinyl speed knobs at zero I measured how it runs down after a throw. Two different things turned out to be going on.</p>
+<p class="p-3">While the sound still runs backwards there is only friction. The moment it passes zero the motor takes over, and 35 milliseconds later the track plays at normal speed. As a formula for the first part, with v as the speed in reverse:</p>
+
+<pre class="pre-2" tabindex="0" role="region" aria-label="Formula">dv/dt = -(7.26 + 0.52 * v)</pre>
+<figure class="figure-2">
+<div class="div-28" tabindex="0" role="region" aria-label="Chart, scrolls sideways on small screens">
+<svg class="svg-3" viewBox="0 0 720 390" role="img" aria-label="Line chart of playback speed against time. It starts at minus 8 times normal speed, slows to zero in 0.87 seconds, then jumps to normal speed in 0.035 seconds.">
+<rect x="70" y="80" width="624" height="240" fill="#FF4896" opacity="0.22"></rect>
+<line x1="70" y1="80" x2="694" y2="80" stroke="#17130D" stroke-width="1.5"></line>
+<line x1="70" y1="50" x2="694" y2="50" stroke="#17130D" stroke-width="1" stroke-dasharray="3 5"></line>
+<polyline points="70,320 91,306 112,293 132,280 153,267 174,255 195,243 216,231 236,219 257,208 278,196 299,185 320,174 340,164 361,154 382,143 403,133 424,124 444,114 465,105 486,96 507,87 523,80 541,50 694,50" fill="none" stroke="#1E52D6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<g font-family="IBM Plex Mono, monospace" font-size="16" fill="#17130D">
+<text x="58" y="55" text-anchor="end">1x</text><text x="58" y="85" text-anchor="end">0</text><text x="58" y="205" text-anchor="end">-4x</text><text x="58" y="325" text-anchor="end">-8x</text>
+<text x="70" y="350" text-anchor="middle">0</text><text x="330" y="350" text-anchor="middle">0.5</text><text x="590" y="350" text-anchor="middle">1</text><text x="694" y="376" text-anchor="end">seconds after letting go</text>
+<text x="300" y="240">friction slows it down</text><text x="694" y="34" text-anchor="end">motor pulls it up</text>
+</g>
+</svg>
+</div>
+<figcaption class="figcaption-1">Calculated from the measured formula, for a throw that starts at eight times normal speed.</figcaption>
+</figure>
+
+<h2 class="h2-4">Correct, but not better</h2>
+<p class="p-3">I built that curve into the firmware. Then came the real question: when does the software let go of the wheel?</p>
+<p class="p-3">It can take over as soon as your hand leaves the platter and play the calculated curve. Or it can keep following the platter until the metal itself stands still.</p>
+<p class="p-3">I tried both, and following the platter sounded best. The price is that the curve I had measured, and the two knobs that belong to it, now do next to nothing in a backspin. I left it that way.</p>
+<p class="p-3">Proving it with a graph was not an option either. I cannot throw the same backspin twice, so the comparison stayed a job for my ears.</p>
+
+<h2 class="h2-4">What broke along the way</h2>
+<ul class="ul-3">
+<li>Fast spins stuttered. Smoothing the wheel readings and predicting a little ahead fixed that.</li>
+<li>Pressing play during a backspin muted the sound.</li>
+<li>The protocol notes promised 3600 counts per turn of the wheel. Mine gives about 3280.</li>
+</ul>
+<h2 class="h2-4">Running out of past</h2>
+<p class="p-3">Playing backwards needs sound that has already gone by. The player keeps about 44 seconds of it in memory, which seems plenty until someone throws the wheel hard and keeps going. Then the music simply stopped.</p>
+<p class="p-3">So I soldered four extra memory chips onto the board. They hold a second, rougher copy of the whole track, and a backspin that outruns the good copy falls back on that one. You can hear the difference when you scratch, so that part is not finished.</p>
+
+<h2 class="h2-4">What I took from it</h2>
+<p class="p-3">Measuring showed me exactly what the other player does. What mine should do, I had to hear.</p>
+
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/cdj-1000mkx/">CDJ-1000MKX</a><span>New firmware and main board for a 2006 player</span></li>
+<li><a href="/tinkering/cdj-1000-mk3-for-rekordbox/">CDJ 1000 mk3 for Rekordbox</a><span>The original MIDI conversion with an STM32</span></li>
+<li><a href="/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">Connect CDJ 1000 mk3 SPI to Arduino</a><span>Read every button with five wires</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

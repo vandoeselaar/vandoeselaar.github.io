@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuriken Attack: a home-made boot chip for the GameCube</title>
+<meta name="description" content="A tiny home-made board that starts the console from an SD card">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/gamecube-repair-modding/">
+<meta property="og:title" content="Shuriken Attack: a home-made boot chip for the GameCube">
+<meta property="og:description" content="A tiny home-made board that starts the console from an SD card">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/gamecube-repair-modding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/img/og-shu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Shuriken Attack: a home-made boot chip for the GameCube","description":"A tiny home-made board that starts the console from an SD card","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/gamecube-repair-modding/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2022-03-05","image":"https://vandoeselaar.com/img/og-shu.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Shuriken Attack for the GameCube","item":"https://vandoeselaar.com/tinkering/gamecube-repair-modding/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">shuriken attack for the gamecube</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<section class="section-2">
+<div class="div-23">
+<h1 class="h1-5">SHURIKEN ATTACK: A TINY BOARD THAT BOOTS A GAMECUBE</h1>
+<p class="p-10">Mod chips were gone or far too expensive, so I drew my own. It starts the console straight from an SD card.</p>
+<p class="p-11">Job van Doeselaar, <time datetime="2022-03">March 2022</time></p>
+</div>
+<a class="foto" href="/img/foto-shu.webp" aria-label="Open original photo: First version of the board, with loose wires soldered across the chips to correct a design mistake"><img class="echt img-3" src="/img/foto-shu.webp" srcset="/img/foto-shu-700.webp 700w, /img/foto-shu.webp 1100w" sizes="(max-width: 900px) 100vw, 50vw" width="1100" height="1230" alt="" loading="lazy"><img class="riso img-11" src="/img/shu.webp" srcset="/img/shu-700.webp 700w, /img/shu.webp 1200w" sizes="50vw" width="1200" height="1342" alt="First version of the board, with loose wires soldered across the chips to correct a design mistake" fetchpriority="high"><span class="chip" aria-hidden="true">original photo</span></a>
+</section>
+<div class="div-29">
+<p class="p-13"><strong>Doing this today?</strong> Use <a href="https://github.com/webhdx/PicoBoot">PicoBoot</a> by webhdx. It is cheaper and safer than the method below.</p>
+<p class="p-3">I bought a broken GameCube because it was the one Nintendo console I did not have, and it looked like I could not damage it any further. The controller ports were an easy fix. The yellowed front came from a second broken one, and Retr0bright took care of the colour.</p>
+<p class="p-3">What kept bothering me was the disc drive. I wanted the console to start straight from an SD card.</p>
+
+<h2 class="h2-4">Drawing my own board</h2>
+<p class="p-3">The <a href="https://web.archive.org/web/20220322092511/https://www.retro-system.com/shuriken_attack.htm">Shuriken Attack</a> replaces the program a GameCube runs when you switch it on. It needs two chips: one that stores the new program, and a programmable logic chip that slips it in at the right moment.</p>
+<p class="p-3">It looked like a good, fun project, so I quickly drew a board and ordered the parts. A Raspberry Pi loaded the logic chip, a separate programmer filled the memory.</p>
+
+<figure class="figure-1">
+<a class="foto" href="/img/foto-pi.webp" aria-label="Open original photo: A Raspberry Pi connected with five coloured wires to the small blue board"><img class="echt img-3" src="/img/foto-pi.webp" srcset="/img/foto-pi-700.webp 700w, /img/foto-pi-1200.webp 1200w, /img/foto-pi.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1200" alt="" loading="lazy"><img class="riso img-4" src="/img/pi.webp" srcset="/img/pi-700.webp 700w, /img/pi.webp 1100w" sizes="50vw" width="1100" height="825" alt="A Raspberry Pi connected with five coloured wires to the small blue board" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
+<figcaption class="figcaption-1">Loading the logic chip from a Raspberry Pi. The board says SHURIKEN 0.2.</figcaption>
+</figure>
+
+<h2 class="h2-4">The first version</h2>
+<p class="p-3">I had made a mistake in the board. The loose wires in the photo at the top are the correction, and with those in place it booted.</p>
+
+<p class="p-3">There was one more hurdle: you have to lift a single pin of a chip on the GameCube itself. I had repaired broken pins before. If you have not, do not learn it on your only console.</p>
+
+<div class="galerij vier">
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_4531-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_4531-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_4531-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/06/IMG_4531-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="The board with its loose white wires, held by a white connector above an opened controller port board" loading="lazy"></a><figcaption>The first version, with the correction</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_4537-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_4537-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2022/06/IMG_4537-300x225.jpg 300w, /tinkering/wp-content/uploads/2022/06/IMG_4537-1024x768.jpg 1024w" sizes="(max-width: 700px) 46vw, 264px" alt="Small blue board with loose white wires, a white connector and coloured cables" loading="lazy"></a><figcaption>The first version, wired up</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3261-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3261-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3261-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Detail of the GameCube main board with the parts DA11, DA3 and FIL34" loading="lazy"></a><figcaption>Detail of the main board</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3262-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3262-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3262-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="GameCube main board next to its metal frame, with the graphics and processor chips on the left" loading="lazy"></a><figcaption>The main board</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3263-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3263-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3263-300x225.jpg 300w, /tinkering/wp-content/uploads/2022/06/IMG_3263-1024x768.jpg 1024w" sizes="(max-width: 700px) 46vw, 264px" alt="Chip U10 on the GameCube board, photographed from close by" loading="lazy"></a><figcaption>Chip U10 up close</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3265-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3265-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3265-300x225.jpg 300w, /tinkering/wp-content/uploads/2022/06/IMG_3265-1024x768.jpg 1024w" sizes="(max-width: 700px) 46vw, 264px" alt="Close-up of chip U10 on the GameCube board" loading="lazy"></a><figcaption>Chip U10</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3266-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3266-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3266-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Chip U10 with a strip of white tape against its pins" loading="lazy"></a><figcaption>White tape at the pins</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3267-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3267-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3267-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/06/IMG_3267-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Yellow, blue and green wires soldered to chip U10, with white tape under one of them" loading="lazy"></a><figcaption>Lifting pin on U10</figcaption></figure>
+</div>
+
+<h2 class="h2-4">Smaller</h2>
+<p class="p-3">Then I drew a second version. The big chip fills one side and everything else sits on the back, so the board is barely larger than the chip it carries.</p>
+
+<div class="div-30">
+<figure class="figure-1">
+<a class="foto" href="/img/foto-v2f.webp" aria-label="Open original photo: Design of version 2, front: memory chip, resistors, capacitors and six solder pads"><img class="echt img-3" src="/img/foto-v2f.webp" srcset="/img/foto-v2f-700.webp 700w, /img/foto-v2f-1200.webp 1200w, /img/foto-v2f.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1579" alt="" loading="lazy"><img class="riso img-12" src="/img/v2f.webp" srcset="/img/v2f-700.webp 700w, /img/v2f.webp 900w" sizes="50vw" width="900" height="888" alt="Design of version 2, front: memory chip, resistors, capacitors and six solder pads" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
+<figcaption class="figcaption-1">Version 2, front: memory and small parts.</figcaption>
+</figure>
+<figure class="figure-1">
+<a class="foto" href="/img/foto-v2b.webp" aria-label="Open original photo: Design of version 2, back: a square 44-pin chip almost as large as the board, under the words Shuriken Attack"><img class="echt img-3" src="/img/foto-v2b.webp" srcset="/img/foto-v2b-700.webp 700w, /img/foto-v2b-1200.webp 1200w, /img/foto-v2b.webp 1599w" sizes="(max-width: 900px) 100vw, 50vw" width="1599" height="1748" alt="" loading="lazy"><img class="riso img-12" src="/img/v2b.webp" srcset="/img/v2b-700.webp 700w, /img/v2b.webp 900w" sizes="50vw" width="900" height="984" alt="Design of version 2, back: a square 44-pin chip almost as large as the board, under the words Shuriken Attack" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
+<figcaption class="figcaption-1">Version 2, back: the logic chip.</figcaption>
+</figure>
+</div>
+<h2 class="h2-4">Changing the logic</h2>
+<p class="p-3">The original files start one particular menu. I wanted Swiss, a program that launches software from an SD card, so I changed the boot program with a hex editor.</p>
+
+<figure class="figure-1 los"><a href="/tinkering/wp-content/uploads/2022/06/IMG_4533-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_4533-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2022/06/IMG_4533-300x225.jpg 300w, /tinkering/wp-content/uploads/2022/06/IMG_4533-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Monitor with the text: IPLboot, Trying USB Gecko in slot B, Not present, Trying sdb" loading="lazy"></a><figcaption class="figcaption-1">IPLboot looking for something to start</figcaption></figure>
+
+<p class="p-3">There were two versions of the logic. One could load 1 MB but needed the larger XC9572XL chip. The other ran on the cheaper XC9536XL but stopped at 128 KB. I changed that second one to load 256 KB, which is enough to start from an SD card on the cheap chip.</p>
+<p class="p-3">It was a nice project to learn some VHDL with. I also gave pin 39 a light that comes on once the program has loaded properly.</p>
+
+<figure class="figure-1">
+<a class="foto" href="/img/foto-boot.webp" aria-label="Open original photo: The board wired to an opened GameCube, with a green light glowing next to it"><img class="echt img-3" src="/img/foto-boot.webp" srcset="/img/foto-boot-700.webp 700w, /img/foto-boot.webp 1286w" sizes="(max-width: 900px) 100vw, 50vw" width="1286" height="853" alt="" loading="lazy"><img class="riso img-4" src="/img/boot.webp" srcset="/img/boot-700.webp 700w, /img/boot.webp 1200w" sizes="50vw" width="1200" height="796" alt="The board wired to an opened GameCube, with a green light glowing next to it" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
+<figcaption class="figcaption-1">Green light: the program loaded, on the cheap chip.</figcaption>
+</figure>
+
+<h2 class="h2-4">The repair</h2>
+<p class="p-3">So I bought this broken console mainly because I have all the Nintendo consoles except the GameCube and this one looked like I couldn’t possibly damage it any further. It did work except for the controller ports but this was luckily an easy fix. I did find another broken GameCube and used the front, it was all yellowed but nothing Retr0bright can’t fix.</p>
+
+<div class="galerij vier">
+<figure><a href="/tinkering/wp-content/uploads/2022/03/IMG_3108-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/03/IMG_3108-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2022/03/IMG_3108-300x225.jpg 300w, /tinkering/wp-content/uploads/2022/03/IMG_3108-1024x768.jpg 1024w" sizes="(max-width: 700px) 46vw, 264px" alt="Green circuit board with a grey cable and a flat cable" loading="lazy"></a><figcaption>The board of the controller ports</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3254.png"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3254-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3254-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Purple GameCube with a large hole in the front around the controller ports" loading="lazy"></a><figcaption>The front, broken</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/03/IMG_3400-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/03/IMG_3400-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/03/IMG_3400-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/03/IMG_3400-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Yellowed front panel on a piece of cardboard in the sun" loading="lazy"></a><figcaption>The other front, all yellowed</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/03/IMG_4540-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/03/IMG_4540-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/03/IMG_4540-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/03/IMG_4540-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="The same front panel in an even silver grey" loading="lazy"></a><figcaption>After Retr0bright</figcaption></figure>
+</div>
+
+<p class="p-3">However, I didn’t have any games to play… and wasn’t planning on using my sealed big box of Zelda Four Swords. So let’s see if we can play a backup. Some google-fu and I quickly found and ordered the XenoGC and an sd2sp. The installation was easy and Swiss loaded up nicely.</p>
+
+<div class="galerij drie">
+<figure><a href="/tinkering/wp-content/uploads/2022/06/IMG_3194-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/06/IMG_3194-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/06/IMG_3194-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/06/IMG_3194-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Small blue XenoGC board soldered to the green board of the disc drive" loading="lazy"></a><figcaption>The XenoGC in place</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/03/IMG_3193-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/03/IMG_3193-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/03/IMG_3193-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/03/IMG_3193-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Hand holding the disc drive with its green circuit board facing up" loading="lazy"></a><figcaption>The board of the disc drive</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2022/03/IMG_3192-scaled.jpg"><img src="/tinkering/wp-content/uploads/2022/03/IMG_3192-768x1024.jpg" width="768" height="1024" srcset="/tinkering/wp-content/uploads/2022/03/IMG_3192-225x300.jpg 225w, /tinkering/wp-content/uploads/2022/03/IMG_3192-768x1024.jpg 768w" sizes="(max-width: 700px) 46vw, 264px" alt="Opened GameCube on a workbench, with the disc drive, fan and heat sink taken apart" loading="lazy"></a><figcaption>The console in parts</figcaption></figure>
+</div>
+
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/sega-megadrive-arduino-mod-chip/">Mega Drive Arduino mod chip</a><span>Region switching with the reset button, plus multi-BIOS</span></li>
+<li><a href="/tinkering/nintendo-64-rgb-mod/">Nintendo 64 RGB mod</a><span>Which chip you have and which board fits it</span></li>
+<li><a href="/tinkering/retro-gaming-choosing-composite-component-or-scart-rgb/">Composite, component or SCART</a><span>What the plugs do, and why waterfalls look different</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

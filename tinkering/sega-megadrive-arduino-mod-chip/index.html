@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sega MegaDrive DIY Arduino mod chip</title>
+<meta name="description" content="Region switching with the reset button, plus multi-BIOS">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/sega-megadrive-arduino-mod-chip/">
+<meta property="og:title" content="Sega MegaDrive DIY Arduino mod chip">
+<meta property="og:description" content="Region switching with the reset button, plus multi-BIOS">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/sega-megadrive-arduino-mod-chip/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2020/10/IMG_9689-1536x1152.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sega MegaDrive DIY Arduino mod chip","description":"Region switching with the reset button, plus multi-BIOS","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/sega-megadrive-arduino-mod-chip/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2020-11-03","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2020/10/IMG_9689-1536x1152.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Mega Drive Arduino mod chip","item":"https://vandoeselaar.com/tinkering/sega-megadrive-arduino-mod-chip/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">mega drive arduino mod chip</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Sega MegaDrive DIY Arduino mod chip</h1>
+<p class="intro">Region switching with the reset button, plus multi-BIOS</p>
+<p class="datum">Job van Doeselaar, <time datetime="2020-11-03">November 2020</time></p>
+</div>
+<div class="post">
+<p>So I came a cross this game PCB without the shell and tried it. I then was greeted with a message I had never seen before; <em>Developed for use only with NTSC Genesis systems</em>. Okay that means that after 27 years it was finally time to mod my own SEGA…</p>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9689-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9689-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9689-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9689-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9689-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9689-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="TV screen with the message: Developed for use only with NTSC Genesis systems" loading="lazy"></a></figure>
+<p>This is an easy mod and the part’s list is really short. I have used an Arduino Pro Mini, but any other version will work. Some wires and one RGB LED with the appropriate resistors. Yup, that’s all.</p>
+<p>The region mod is very well described and there are a lot of websites (<a href="https://web.archive.org/web/20210730224509/https://www.sega-16.com/forum/showthread.php?28280-How-to-region-mod-a-Sega-Genesis-model-1-NTSC-JAPAN-ONLY-%28Thunderblaze16%29">like @sega-16.com</a>) you can find information on this. For my “IC BD M5 PAL” I cut the path on the main PCB between JP2 and JP3. If JP2 is connected to 5V the console will be in English, when connected to ground it will be in Japanese. If JP3 is connected to 5V the console will be in 60hz mode and when connected to ground in 50hz mode.</p>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9684-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9684-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9684-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9684-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9684-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9684-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Mega Drive board with the text IC BD M5 PAL above the Z80 processor" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/connections.jpg"><img src="/tinkering/wp-content/uploads/2020/10/connections.jpg" width="205" height="225" alt="Jumpers JP1 to JP4 on the Mega Drive board, with coloured dots on JP2 and JP3 and a yellow line where to cut" loading="lazy"></a></figure>
+<p>Connections to the Arduino:<br>
+RED = VCC<br>
+BROWN = GND<br>
+BLUE = Language selection<br>
+PURPLE = 50 / 60 Hz selection</p>
+<p>I have done this mod before mostly because people wanted to get rid of the two black bars on the screen and speed up there PAL systems. And it is true, once you are used to play on 60Hz there is no going back 🙂 I still didn’t want to modify the outer shell of my MegaDrive so I decided to use te RESET button. If I press RESET twice it will change region. The power LED will then change from RED -&gt; EUROPE to GREEN -&gt; USA to BLUE -&gt; Japan. If you long press the RESET it will save the current setting to the Arduino Eprom. If you just press RESET once it will act like the usual RESET.</p>
+<div class="galerij drie">
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9690-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9690-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9690-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9690-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9690-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9690-1536x1152.jpg 1536w" sizes="(max-width: 700px) 92vw, 243px" alt="Mega Drive with a red power light" loading="lazy"></a><figcaption>Red = Europe</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9691-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9691-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9691-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9691-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9691-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9691-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 243px" alt="Mega Drive with a green power light" loading="lazy"></a><figcaption>Green = USA</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9692-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9692-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9692-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9692-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9692-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9692-1536x1152.jpg 1536w" sizes="(max-width: 700px) 46vw, 243px" alt="Mega Drive with a blue-purple power light" loading="lazy"></a><figcaption>Blue = Japan</figcaption></figure>
+</div>
+<p>To make this work we need to cut the path and solder 2 wires so we can control the RESET button with the Arduino.</p>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9683-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9683-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9683-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9683-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9683-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9683-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Underside of the Mega Drive board with two wires soldered on and held by red tape" loading="lazy"></a></figure>
+<p>This is the underside of the main PCB. This is where you have to cut the path and solder 2 wires so we can control the RESET button with the Arduino. ( You really should not use this electrical tape! )</p>
+<p>I suggest you program your Arduino with an external programmer so you loose the bootloader. This means the mod will instantly start without the 2 second boot loader delay.</p>
+<p>A friend suggested I also add IGR (in game reset), but I didn’t see the use for it. If you do want IGR, I guess you could solder some extra wires to pin 6 and 9 of your first controller port. Pin 6 is used for Button A + Button B and pin 9 for START + C. The rest is up to you 😉</p>
+<p>So where is everything connected? let’s have a look at the config in the source; (And yes it is verbose on purpose…)</p>
+<p>*updated code here</p>
+<pre tabindex="0" role="region" aria-label="Code"><code>#include &lt;OneButton.h&gt;                          //https://github.com/mathertel/OneButton
+#include &lt;Arduino.h&gt;&lt;arduino.h&gt;
+#include &lt;EEPROM.h&gt;&lt;eeprom.h&gt;
+
+// CONFIG // CONFIG // CONFIG // CONFIG //
+const int address = 21;                          // EEPROM address we will write
+const int HzPin =  9;                            // Pin connected to JP3 on the MegaDrive
+const int LanguagePin = 8;                       // Pin connected to JP2 on the MegaDrive
+const int HaltPin = 10;                          // Pin connected to pin 17 of 68K CPU (*not used yet)
+const int Red_LED = 7;
+const int Green_LED = 6;
+const int Blue_LED = 5;
+const int ButtonPin = 2;
+const int ResetPin = 3;
+// END CONFIG // END CONFIG // END CONFIG //
+
+OneButton button(ButtonPin,                     // Pin connected to RESET switch
+                 true,                          // Button is active LOW
+                 true);                         // Enable internal pull-up resistor
+ 
+int stateHZ;
+int stateLANG;
+int lastState;
+
+  
+void setup() {
+  noInterrupts();
+    lastState = EEPROM.read(address);                // Read the last state
+      pinMode(LanguagePin, OUTPUT);                    // Set the digital pins as output
+      pinMode(HzPin, OUTPUT);
+    setState(lastState);
+  interrupts();
+  
+  pinMode(ResetPin, OUTPUT);
+  pinMode(Red_LED, OUTPUT);
+  pinMode(Green_LED, OUTPUT);
+  pinMode(Blue_LED, OUTPUT);
+
+  //Serial.begin(9600);                              // //Serial for debug purpose
+  //Serial.print("state = ");
+  //Serial.println(lastState);
+
+  button.attachDoubleClick(doublePress);            // Link the function to be called on event.
+  button.attachLongPressStart(longPress);            // Link the function to be called on event.
+  button.attachClick(shortPress);            // Link the function to be called on event.
+  button.setPressTicks(3000);                       // Lenght of longPress in ms
+}
+
+void loop() {
+  button.tick();                                    // Check the status of the button
+  delay(10);                                        // A short wait between checking the button
+} // loop
+
+void shortPress() {                                // Reset the console
+  digitalWrite(ResetPin, HIGH);
+  delay(10); 
+  digitalWrite(ResetPin, LOW);
+}
+
+void doublePress() {                                // Get current state and switch to next
+  State("next");
+}
+
+void longPress() {                                  // Save settings to eeprom
+  State("save");
+}
+
+void State(char *var) {
+  stateHZ = digitalRead(HzPin);                     // Check Current Hz state
+  stateLANG = digitalRead(LanguagePin);             // Check Current Language state
+  if (stateHZ == LOW &amp;&amp; stateLANG == HIGH) {      // PAL
+    if (var == "next") {
+      setState(2);                                  //We change to 2 = USA
+    }
+    else {
+      EEPROM.update(address, 1);                  // Save state to EEPROM
+      CONFIRM();                                  // Blink LED to Confirm
+      RGB_Color("RED");                       // Red Color Color
+    }                                             // End Next or Save
+  }                                               // End PAL
+  else if (stateHZ == HIGH &amp;&amp; stateLANG == HIGH) { // USA
+    if (var == "next") {
+      setState(3);                                  //We change to 3 = JAP
+    }
+    else {
+      EEPROM.update(address, 2);                  // Save state to EEPROM
+      CONFIRM();                                  // Blink LED to Confirm
+      RGB_Color("GREEN");                         // Red Color Color
+    }                                             // End Next or Save
+  }                                               // End USA
+  else if (stateHZ == HIGH &amp;&amp; stateLANG == LOW) { // JAP
+    if (var == "next") {
+      setState(1);                                  //We change to 1 = PAL
+    }
+    else {
+      EEPROM.update(address, 3);                  // Save state to EEPROM
+      CONFIRM();                                  // Blink LED to Confirm
+      RGB_Color("BLUE");                         // Red Color Color
+    }                                             // End Next or Save
+  }                                               // End JAP
+}
+
+void setState(int s) {
+  switch (s) {
+    case 1:                                         //PAL
+      //HALT
+        digitalWrite(HzPin, LOW);
+        digitalWrite(LanguagePin, HIGH);
+        RGB_Color("RED");                         // Red Color Color
+        //Serial.println("PAL region set");
+      break;
+    case 2:                                         //USA
+        digitalWrite(HzPin, HIGH);
+        digitalWrite(LanguagePin, HIGH);
+        RGB_Color("GREEN");                         // Green Color
+        //Serial.println("USA region set");
+      break;
+    case 3:                                         //JAP
+        digitalWrite(HzPin, HIGH);
+        digitalWrite(LanguagePin, LOW);
+        RGB_Color("BLUE");                         // Blue Color
+        //Serial.println("JAP region set");
+      break;
+    default:                                          // Default is PAL
+      digitalWrite(HzPin, LOW);
+        digitalWrite(LanguagePin, HIGH);
+        RGB_Color("RED");                         // Red Color Color
+        //Serial.println("PAL region set");
+      break;
+  }
+}
+
+void CONFIRM() {
+  for (int i = 0; i &lt;= 2; i++) {
+    RGB_Color("OFF");                         // All OFF
+    delay(500);
+    RGB_Color("WHITE");                   // White Color
+    delay(500);
+  }
+}
+
+void RGB_Color(char *color){
+  int red; int green; int blue;
+    if(color=="RED")            { red=130;  green=0;   blue=0;  }
+    else if(color=="GREEN")     { red=0;    green=30;  blue=0;  }
+    else if(color=="BLUE")      { red=0;    green=0;   blue=30; }
+    else if(color=="WHITE")     { red=150;  green=30;  blue=30; }
+    else if(color=="OFF")       { red=0;    green=0;   blue=0;  }
+  analogWrite(Red_LED, red);
+  analogWrite(Green_LED, green);
+  analogWrite(Blue_LED, blue);
+}</code></pre>
+<div class="galerij">
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9686-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9686-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9686-768x1024.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9686-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2020/10/IMG_9686-1536x2048.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Arduino inside the Mega Drive, connected to a programmer with jumper wires" loading="lazy"></a><figcaption>Programming the Arduino with an USBASP</figcaption></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9688-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9688-1536x2048.jpg" width="1536" height="2048" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9688-768x1024.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9688-1152x1536.jpg 1152w, /tinkering/wp-content/uploads/2020/10/IMG_9688-1536x2048.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Arduino in black shrink wrap next to the chips on the Mega Drive board" loading="lazy"></a><figcaption>Shrink wrap the Arduino when done</figcaption></figure>
+</div>
+<figure><a href="/tinkering/wp-content/uploads/2020/10/IMG_9699-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/10/IMG_9699-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/10/IMG_9699-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/10/IMG_9699-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/10/IMG_9699-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/10/IMG_9699-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="Sega logo with a Tyrannosaurus head below it on a TV screen" loading="lazy"></a></figure>
+<p>WROAUW SEGA! it seems my unknown PCB cart was a Genesis version of Jurassic Parc!</p>
+<h2>Connected to a Sega CD</h2>
+<div class="galerij drie">
+<figure><a href="/tinkering/wp-content/uploads/2021/09/IMG_1944-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/09/IMG_1944-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/09/IMG_1944-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/09/IMG_1944-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/09/IMG_1944-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/09/IMG_1944-1536x1152.jpg 1536w" sizes="(max-width: 700px) 92vw, 244px" alt="Two red wires soldered to a large chip on the Sega CD board" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/09/IMG_1946-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/09/IMG_1946-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/09/IMG_1946-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/09/IMG_1946-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/09/IMG_1946-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/09/IMG_1946-1536x1152.jpg 1536w" sizes="(max-width: 700px) 92vw, 244px" alt="Two resistors soldered to the back of the connector board, each with a red wire" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2021/09/IMG_1948-scaled.jpg"><img src="/tinkering/wp-content/uploads/2021/09/IMG_1948-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2021/09/IMG_1948-300x225.jpg 300w, /tinkering/wp-content/uploads/2021/09/IMG_1948-768x576.jpg 768w, /tinkering/wp-content/uploads/2021/09/IMG_1948-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2021/09/IMG_1948-1536x1152.jpg 1536w" sizes="(max-width: 700px) 92vw, 244px" alt="The opened Sega CD with the connector board, the resistors and the red wires to the chip" loading="lazy"></a></figure>
+</div>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/gamecube-repair-modding/">Shuriken Attack for the GameCube</a><span>A tiny home-made board that starts the console from an SD card</span></li>
+<li><a href="/tinkering/clone-yourself-a-genmdm/">Clone yourself a GenMDM</a><span>Play the Mega Drive sound chip over MIDI</span></li>
+<li><a href="/tinkering/nintendo-64-rgb-mod/">Nintendo 64 RGB mod</a><span>Which chip you have and which board fits it</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

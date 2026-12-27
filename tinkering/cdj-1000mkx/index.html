@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDJ-1000MKX: new firmware and main board for a Pioneer CDJ-1000 mk3</title>
+<meta name="description" content="A 2006 DJ player with a new brain: my own firmware and circuit board for the Pioneer CDJ-1000 mk3, with MP3, WAV, AIFF and FLAC from a rekordbox card.">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/cdj-1000mkx/">
+<meta property="og:title" content="CDJ-1000MKX: new firmware and main board for a Pioneer CDJ-1000 mk3">
+<meta property="og:description" content="A 2006 DJ player with a new brain: my own firmware and circuit board for the Pioneer CDJ-1000 mk3, with MP3, WAV, AIFF and FLAC from a rekordbox card.">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/cdj-1000mkx/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/img/og-cdj.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"CDJ-1000MKX: new firmware and main board for a Pioneer CDJ-1000 mk3","description":"A 2006 DJ player with a new brain: my own firmware and circuit board for the Pioneer CDJ-1000 mk3, with MP3, WAV, AIFF and FLAC from a rekordbox card.","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/cdj-1000mkx/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"image":"https://vandoeselaar.com/img/og-cdj.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"CDJ-1000MKX","item":"https://vandoeselaar.com/tinkering/cdj-1000mkx/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">cdj-1000mkx</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<section class="section-2">
+<div class="div-19">
+<h1 class="h1-2">CDJ-<br>1000<br>MKX</h1>
+<p class="p-7">A Pioneer CDJ-1000 mk3 with its main board thrown out. My own firmware and circuit board turn a 2006 CD player into one that reads a rekordbox SD card.</p>
+<p class="p-11">The source is not on GitHub yet.</p>
+</div>
+<a class="foto" href="/img/foto-cdj.webp" aria-label="Open original photo: Top view of a CDJ-1000 mk3 on the workbench, display reading POWER ON"><img class="echt img-5" src="/img/foto-cdj.webp" srcset="/img/foto-cdj-700.webp 700w, /img/foto-cdj-1200.webp 1200w, /img/foto-cdj.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1872" alt="" loading="lazy"><img class="riso img-6" src="/img/cdj.webp" srcset="/img/cdj-700.webp 700w, /img/cdj.webp 1100w" sizes="50vw" width="1100" height="1287" alt="Top view of a CDJ-1000 mk3 on the workbench, display reading POWER ON" fetchpriority="high"><span class="chip" aria-hidden="true">original photo</span></a>
+</section>
+
+<div class="div-20">
+<article class="article-5">
+<h2 class="h2-3">What it does</h2>
+<p class="p-3">It plays MP3, WAV, AIFF, FLAC and AAC straight from the player's own SD slot. Tracks and playlists come from the rekordbox database, so the card you prepared for a modern player works here too.</p>
+<p class="p-3">Hot cues, loops, slip mode, master tempo and reverse all run on the original buttons. Hold a key combination at power-on and it becomes a USB MIDI controller instead.</p>
+
+<h2 class="h2-4">Listening to the front panel</h2>
+<p class="p-3">The buttons, jog wheel and display sit on a separate board that talks SPI: 27 bytes per frame, 439 frames a second. Once you know what each byte means, the original main board is no longer needed.</p>
+<table class="t table-1">
+<thead><tr><th class="th-1" scope="col">Byte</th><th class="th-2" scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th class="th-3" scope="row">2, 3</th><td>Touch/brake and release/start knobs, 0 to 255</td></tr>
+<tr><th class="th-3" scope="row">4, 5</th><td>Pitch fader, 14 bits</td></tr>
+<tr><th class="th-3" scope="row">8, 9</th><td>Jog position, about 3280 counts per turn (the notes said 3600)</td></tr>
+<tr><th class="th-3" scope="row">12</th><td>Jog rotation, direction and touch</td></tr>
+<tr><th class="th-3" scope="row">14</th><td>Play and cue</td></tr>
+</tbody>
+</table>
+
+<h2 class="h2-4">The hiccup every 183 ms</h2>
+<p class="p-3">Music sounded almost right, and no counter showed a fault. A 400 Hz test tone gave it away: a tiny stutter, five times a second.</p>
+<p class="p-3">The file reader only moved to the next cluster when a read ended past the boundary. When it ended exactly on it, half of the previous block played twice. One comparison sign, and every track had been read wrong until then.</p>
+<pre class="pre-1" tabindex="0" role="region" aria-label="Code: the faulty line">if (done &lt; len) f-&gt;cluster = next;   // skipped when done == len</pre>
+</article>
+
+<aside class="aside-1">
+<dl class="dl-2">
+<dt class="dt-1">Processor</dt><dd class="dd-2">RP2350</dd>
+<dt class="dt-1">Memory</dt><dd class="dd-2">32 MB external PSRAM</dd>
+<dt class="dt-1">Audio</dt><dd class="dd-2">PCM5102A</dd>
+<dt class="dt-1">Language</dt><dd class="dd-2">C</dd>
+</dl>
+<figure class="figure-1">
+<a class="foto" href="/img/foto-proto.webp" aria-label="Open original photo: Hand-soldered perfboard with level shifters and coloured wires"><img class="echt img-3" src="/img/foto-proto.webp" srcset="/img/foto-proto-700.webp 700w, /img/foto-proto-1200.webp 1200w, /img/foto-proto.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1990" alt="" loading="lazy"><img class="riso img-7" src="/img/proto.webp" srcset="/img/proto-700.webp 700w, /img/proto.webp 1000w" sizes="50vw" width="1000" height="1244" alt="Hand-soldered perfboard with level shifters and coloured wires" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
+<figcaption class="figcaption-1">Where it started in 2019: level shifters on perfboard.</figcaption>
+</figure>
+<div class="div-21">
+<h2 class="h2-5">Read more</h2>
+<a class="a-9" href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a>
+<a class="a-9" href="/tinkering/cdj-1000-mk3-for-rekordbox/">CDJ 1000 mk3 for Rekordbox</a>
+<a class="a-9" href="/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">Connect CDJ 1000 mk3 SPI to Arduino</a>
+</div>
+</aside>
+</div>
+
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>

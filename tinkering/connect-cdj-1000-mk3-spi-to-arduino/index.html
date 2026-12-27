@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect CDJ 1000 mk3 SPI to Arduino</title>
+<meta name="description" content="Read every button with five wires">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">
+<meta property="og:title" content="Connect CDJ 1000 mk3 SPI to Arduino">
+<meta property="og:description" content="Read every button with five wires">
+<meta property="og:url" content="https://vandoeselaar.com/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Job van Doeselaar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/tinkering/wp-content/uploads/2019/04/IMG_3863-1024x768.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="/thema.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Connect CDJ 1000 mk3 SPI to Arduino","description":"Read every button with five wires","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/connect-cdj-1000-mk3-spi-to-arduino/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"datePublished":"2020-04-11","image":"https://vandoeselaar.com/tinkering/wp-content/uploads/2019/04/IMG_3863-1024x768.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Connect CDJ 1000 mk3 SPI to Arduino","item":"https://vandoeselaar.com/tinkering/connect-cdj-1000-mk3-spi-to-arduino/"}]}</script>
+<script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
+</head>
+<body>
+<div class="lees div-18">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="header-1">
+<a class="a-1" href="/">VANDOESELAAR.COM</a>
+<nav class="nav nav-1" aria-label="Main menu">
+<a class="a-2" href="/#work">work</a>
+<a class="a-2" href="/#services">services</a>
+<a class="a-2" href="/#about">about</a>
+<a class="a-2" href="/tinkering/">tinkering</a>
+<a class="a-2" href="/#contact">contact</a>
+</nav>
+<div class="kopknoppen">
+<button class="thema" type="button" id="thema" hidden></button>
+<a class="a-2" href="/nl" lang="nl" hreflang="nl" aria-label="NL, Nederlands">NL</a>
+</div>
+</header>
+
+
+<nav class="pad" aria-label="Breadcrumb">
+<ol><li><a href="/">vandoeselaar</a></li><li><a href="/tinkering/">tinkering</a></li><li><span aria-current="page">connect cdj 1000 mk3 spi to arduino</span></li></ol>
+</nav>
+<main id="content" tabindex="-1" class="main-1">
+<article>
+<div class="post-kop">
+<h1>Connect CDJ 1000 mk3 SPI to Arduino</h1>
+<p class="intro">Read every button with five wires</p>
+<p class="datum">Job van Doeselaar, <time datetime="2020-04-11">April 2020</time></p>
+</div>
+<div class="post">
+<p>As mentioned before in my “<a href="/tinkering/cdj-1000-mk3-for-rekordbox/">cdj-1000-mk3-for-rekordbox</a>” post I first connected the CDJ to Arduino. This post is all about reading the signal from the CDJ with the Arduino. Again this wouldn’t have been possible to do without the research of Andrei. https://github.com/DjFix/spi-spy The link to GitHub contains all information on CDJ 1000 mk3 SPI.</p>
+<div class="video"><a href="https://www.youtube.com/watch?v=3B1zZD2IAlU" data-video="3B1zZD2IAlU"><img src="/img/video-cdj-spi.webp" width="360" height="202" alt="CDJ 1000 mk3 with its button presses showing up on a laptop" loading="lazy"><span>Play video <small>loads YouTube</small></span></a></div>
+<p><strong>While I consider this an easy project, things could go wrong and you can damage your electronics! So do this project at your own risk!</strong></p>
+<p>Update<br>
+At the minimum you will need:</p>
+<ol>
+<li>at least one Cdj 1000 MK3</li>
+<li>at least one Arduino</li>
+<li>5 wires (and the tools to solder them dUh)</li>
+</ol>
+<p>If you want to use the Arduino for midi make sure it has an Atmel 32u4 like the Arduino Leonardo or Pro Micro. If you want to connect you Arduino to Rekordbox use the same trick I used in my project with the STM32 Discovery. Just name your device to a Pioneer DDJ. Like the Pioneer DDJ SX. You will have to do this in your Arduino IDE “boards.txt”.<br>
+The first google hit will give you VID en PID for DDJ-SX2 <code>"PIONEER DDJ-SX2 2IN2OUT" vid="0x08E4" pid="0x01A2"</code> And don’t forget to install the MIDI USB lIbrary.</p>
+<p>Also make sure your Arduino is operating at 5 volt. This is because the CDJ is also working at 5 volt. if you use a 3.3 volt Arduino you will need a logic level shifter.</p>
+<p>Don’t forget to disconnect your CDJ 1000 mainboard to prevent errors! Solder 5 wires to your front panel (see pictures) and connect these wires to your Arduino. You will need to look this up for your specific Arduino, not all Arduino’s use the same pins.</p>
+<p>CDJ -&gt; Arduino<br>
+13 CLOCK -&gt; SCK<br>
+14 SOUT -&gt; MOSI<br>
+15 SIN -&gt; MISO<br>
+16 XCS -&gt; SS<br>
+GND -&gt; GND</p>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3863.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3863-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3863-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3863-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3863-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Five wires soldered to connector CN1001 on the top panel board of the CDJ" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2019/04/IMG_3866.jpg"><img src="/tinkering/wp-content/uploads/2019/04/IMG_3866-1024x768.jpg" width="1024" height="768" srcset="/tinkering/wp-content/uploads/2019/04/IMG_3866-300x225.jpg 300w, /tinkering/wp-content/uploads/2019/04/IMG_3866-768x576.jpg 768w, /tinkering/wp-content/uploads/2019/04/IMG_3866-1024x768.jpg 1024w" sizes="(max-width: 840px) 92vw, 760px" alt="Open CDJ 1000 mk3 with the top panel board and the jog wheel board" loading="lazy"></a></figure>
+<figure><a href="/tinkering/wp-content/uploads/2020/04/IMG_3863-scaled.jpg"><img src="/tinkering/wp-content/uploads/2020/04/IMG_3863-1536x1152.jpg" width="1536" height="1152" srcset="/tinkering/wp-content/uploads/2020/04/IMG_3863-300x225.jpg 300w, /tinkering/wp-content/uploads/2020/04/IMG_3863-768x576.jpg 768w, /tinkering/wp-content/uploads/2020/04/IMG_3863-1024x768.jpg 1024w, /tinkering/wp-content/uploads/2020/04/IMG_3863-1536x1152.jpg 1536w" sizes="(max-width: 840px) 92vw, 760px" alt="The same connector with coloured lines and labels for the Arduino pins: Slave Select, MOSI, MISO and SCK" loading="lazy"></a></figure>
+<p>Before we look at the code, be sure to look at “Reverse_Engineering_Pioneer_CDJ-1000_serial_protocol.pdf” you downloaded from GitHub with the link at the beginning of this post.</p>
+<p>When you scroll to page 4, you will see that the data from the CDJ is sent in 27 bytes. If we want to know if the PLAY button is pushed we will have to look at byte 14 bit 0.</p>
+<p>Now when you have prepared your CDJ and Arduino with the code below your CDJ will give an error “E-8709” this is because the Arduino is not sending any information back to the CDJ. You will have to use the PDF mentioned and send the appropriate bytes to the CDJ. It is not necessary if you only want to receive data. The top unit will still send data if you press any of it’s buttons.</p>
+<p>The code below is just to show that it is possible to connect and is far from optimized. I left out some parts to minimize the code and make it easier to understand. If you use this code or information be nice and give credit to everybody who spent time on this, thank you!</p>
+<p>Now finally some code:</p>
+<p>first let’s include the SPI library and add our variables</p>
+<pre tabindex="0" role="region" aria-label="Code 1"><code>#include &lt;SPI.h&gt;
+volatile byte data[27];
+int i;
+
+void setup() {
+  pinMode(SCK,INPUT);
+  pinMode(MOSI, INPUT);
+  pinMode(MISO, OUTPUT);
+  pinMode(SS, INPUT);
+  digitalWrite(SS, HIGH); //disable
+  
+  //Serial for debugging
+  Serial.begin(115200);
+  while (!Serial) {
+    ; // wait for serial port to connect. Needed for native USB
+  }
+  Serial.println("Slave initialized ...");
+  Serial.println("");
+
+  // turn on SPI in slave mode
+  //SPCR |= bit (SPE);
+  SPCR = (1 &lt;&lt; SPE)|(0 &lt;&lt; MSTR);
+}</code></pre>
+<p>our setup is simple, we configure SPI and setup Serial for debugging</p>
+<pre tabindex="0" role="region" aria-label="Code 2"><code>void ReadData(){
+//read 27 bytes
+for (i=0;i&amp;lt;=26;i++) {
+
+//recieve bytes
+while(!(SPSR &amp;amp; (1&amp;lt;&amp;lt;SPIF))); // waiting for a SPI transmission to complete
+data[i] = SPDR;
+
+//check if data is recieved correct byte 0 must be 1
+if (data[0]!=1){ break; }
+
+}//end read 27 bytes
+}//end ReadData</code></pre>
+<p>Here is our main loop.</p>
+<pre tabindex="0" role="region" aria-label="Code 3"><code>void loop() {
+ReadData();
+
+//if you want to debug you can use the following line
+//to show what you have received from byte 14
+//Serial.println(data[14]);
+
+
+if (data[0]==1 &amp;amp;&amp;amp; data[1]==16){
+ShowByte14(); //Play Que Loop
+ShowByte16(); //Track Search
+}
+}//end main loop</code></pre>
+<p>To keep the main loop a little cleaner I created a separate function for every byte.</p>
+<pre tabindex="0" role="region" aria-label="Code 4"><code>void ShowByte14(){
+if (data[14]==1){ Serial.println("Play");}
+if(data[14]==2){ Serial.println("CUE");}
+}//end show byte 14
+
+void ShowByte16(){
+if (data[16]==1){ Serial.println("Rec Mode");}
+if (data[16]==2){ Serial.println("&lt;&lt; Track"); }
+if (data[16]==4){ Serial.println("&gt;&gt; Track");}
+if (data[16]==8){ Serial.println("&lt;&lt; Search"); }
+if (data[16]==16){ Serial.println("&gt;&gt; Search");}
+}//end show byte 16</code></pre>
+<p>Good luck and happy tinkering 🙂</p>
+</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/cdj-1000-mk3-for-rekordbox/">CDJ 1000 mk3 for Rekordbox</a><span>The original MIDI conversion with an STM32</span></li>
+<li><a href="/tinkering/cdj-1000mkx/">CDJ-1000MKX</a><span>New firmware and main board for a 2006 player</span></li>
+<li><a href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a><span>What a CDJ does when you let go of the wheel</span></li>
+</ul>
+</nav>
+</main>
+
+<footer class="inv footer-1">
+<span>opened, understood, improved with curiosity, care and a soldering iron</span>
+<span class="span-4"><a href="https://github.com/vandoeselaar">github</a><a href="https://www.instagram.com/hausvader/">instagram</a><a href="/sitemap">sitemap</a><a href="/privacy">privacy</a><a class="a-2" href="/1994" title="See this site as it was in 1994">online since 1994</a></span>
+</footer>
+
+
+</div>
+<script src="/site.js"></script>
+</body>
+</html>
