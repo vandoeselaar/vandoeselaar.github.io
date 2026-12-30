@@ -55,14 +55,17 @@
 <a class="foto" href="/img/foto-cdj.webp" aria-label="Open original photo: Top view of a CDJ-1000 mk3 on the workbench, display reading POWER ON"><img class="echt img-5" src="/img/foto-cdj.webp" srcset="/img/foto-cdj-700.webp 700w, /img/foto-cdj-1200.webp 1200w, /img/foto-cdj.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1872" alt="" loading="lazy"><img class="riso img-6" src="/img/cdj.webp" srcset="/img/cdj-700.webp 700w, /img/cdj.webp 1100w" sizes="50vw" width="1100" height="1287" alt="Top view of a CDJ-1000 mk3 on the workbench, display reading POWER ON" fetchpriority="high"><span class="chip" aria-hidden="true">original photo</span></a>
 </section>
 
-<div class="div-20">
-<article class="article-5">
+<article class="div-27">
 <h2 class="h2-3">What it does</h2>
 <p class="p-3">It plays MP3, WAV, AIFF, FLAC and AAC straight from the player's own SD slot. Tracks and playlists come from the rekordbox database, so the card you prepared for a modern player works here too.</p>
 <p class="p-3">Hot cues, loops, slip mode, master tempo and reverse all run on the original buttons. Hold a key combination at power-on and it becomes a USB MIDI controller instead.</p>
 
 <h2 class="h2-4">Listening to the front panel</h2>
 <p class="p-3">The buttons, jog wheel and display sit on a separate board that talks SPI: 27 bytes per frame, 439 frames a second. Once you know what each byte means, the original main board is no longer needed.</p>
+<figure class="figure-1">
+<a class="foto" href="/img/foto-proto.webp" aria-label="Open original photo: Hand-soldered perfboard with level shifters and coloured wires"><img class="echt img-3" src="/img/foto-proto.webp" srcset="/img/foto-proto-700.webp 700w, /img/foto-proto-1200.webp 1200w, /img/foto-proto.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1990" alt="" loading="lazy"><img class="riso img-4" src="/img/proto.webp" srcset="/img/proto-700.webp 700w, /img/proto.webp 1000w" sizes="50vw" width="1000" height="1244" alt="Hand-soldered perfboard with level shifters and coloured wires" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
+<figcaption class="figcaption-1">Where it started in 2019: level shifters on perfboard.</figcaption>
+</figure>
 <table class="t table-1">
 <thead><tr><th class="th-1" scope="col">Byte</th><th class="th-2" scope="col">Meaning</th></tr></thead>
 <tbody>
@@ -78,27 +81,24 @@
 <p class="p-3">Music sounded almost right, and no counter showed a fault. A 400 Hz test tone gave it away: a tiny stutter, five times a second.</p>
 <p class="p-3">The file reader only moved to the next cluster when a read ended past the boundary. When it ended exactly on it, half of the previous block played twice. One comparison sign, and every track had been read wrong until then.</p>
 <pre class="pre-1" tabindex="0" role="region" aria-label="Code: the faulty line">if (done &lt; len) f-&gt;cluster = next;   // skipped when done == len</pre>
-</article>
 
-<aside class="aside-1">
+<h2 class="h2-4">The parts</h2>
 <dl class="dl-2">
 <dt class="dt-1">Processor</dt><dd class="dd-2">RP2350</dd>
 <dt class="dt-1">Memory</dt><dd class="dd-2">32 MB external PSRAM</dd>
 <dt class="dt-1">Audio</dt><dd class="dd-2">PCM5102A</dd>
 <dt class="dt-1">Language</dt><dd class="dd-2">C</dd>
 </dl>
-<figure class="figure-1">
-<a class="foto" href="/img/foto-proto.webp" aria-label="Open original photo: Hand-soldered perfboard with level shifters and coloured wires"><img class="echt img-3" src="/img/foto-proto.webp" srcset="/img/foto-proto-700.webp 700w, /img/foto-proto-1200.webp 1200w, /img/foto-proto.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" width="1600" height="1990" alt="" loading="lazy"><img class="riso img-7" src="/img/proto.webp" srcset="/img/proto-700.webp 700w, /img/proto.webp 1000w" sizes="50vw" width="1000" height="1244" alt="Hand-soldered perfboard with level shifters and coloured wires" loading="lazy"><span class="chip" aria-hidden="true">original photo</span></a>
-<figcaption class="figcaption-1">Where it started in 2019: level shifters on perfboard.</figcaption>
-</figure>
-<div class="div-21">
-<h2 class="h2-5">Read more</h2>
-<a class="a-9" href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a>
-<a class="a-9" href="/tinkering/cdj-1000-mk3-for-rekordbox/">CDJ 1000 mk3 for Rekordbox</a>
-<a class="a-9" href="/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">Connect CDJ 1000 mk3 SPI to Arduino</a>
-</div>
-</aside>
-</div>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a><span>What a CDJ does when you let go of the wheel</span></li>
+<li><a href="/tinkering/cdj-1000-mk3-for-rekordbox/">CDJ 1000 mk3 for Rekordbox</a><span>The original MIDI conversion with an STM32</span></li>
+<li><a href="/tinkering/connect-cdj-1000-mk3-spi-to-arduino/">Connect CDJ 1000 mk3 SPI to Arduino</a><span>Read every button with five wires</span></li>
+</ul>
+</nav>
 
 </main>
 

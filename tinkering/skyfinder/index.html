@@ -5,17 +5,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://analytics.vandoeselaar.com; style-src 'self'; img-src 'self'; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src https://analytics.vandoeselaar.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skyfinder: a moving head that follows the moon</title>
-<meta name="description" content="A moving head stage light that looks at the sky: a Raspberry Pi with a camera and telephoto lens follows the moon and the ISS.">
-<meta name="robots" content="noindex">
+<meta name="description" content="A moving head stage light with a camera instead of a lamp. How I got it to follow the moon, stack its photos and focus itself, and what went wrong.">
+<link rel="canonical" href="https://vandoeselaar.com/tinkering/skyfinder/">
 <meta property="og:title" content="Skyfinder: a moving head that follows the moon">
-<meta property="og:description" content="A moving head stage light that looks at the sky: a Raspberry Pi with a camera and telephoto lens follows the moon and the ISS.">
+<meta property="og:description" content="A moving head stage light with a camera instead of a lamp. How I got it to follow the moon, stack its photos and focus itself, and what went wrong.">
 <meta property="og:url" content="https://vandoeselaar.com/tinkering/skyfinder/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Job van Doeselaar">
 <meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://vandoeselaar.com/img/og-skyfinder.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="/thema.js"></script>
 <link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Skyfinder: a moving head that follows the moon","description":"A moving head stage light with a camera instead of a lamp. How I got it to follow the moon, stack its photos and focus itself, and what went wrong.","inLanguage":"en","url":"https://vandoeselaar.com/tinkering/skyfinder/","author":{"@type":"Person","@id":"https://vandoeselaar.com/#job","name":"Job van Doeselaar","url":"https://vandoeselaar.com/","sameAs":["https://github.com/vandoeselaar","https://www.instagram.com/hausvader/"]},"image":"https://vandoeselaar.com/img/og-skyfinder.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"vandoeselaar.com","item":"https://vandoeselaar.com/"},{"@type":"ListItem","position":2,"name":"Tinkering","item":"https://vandoeselaar.com/tinkering/"},{"@type":"ListItem","position":3,"name":"Skyfinder","item":"https://vandoeselaar.com/tinkering/skyfinder/"}]}</script>
 <script defer src="https://analytics.vandoeselaar.com/script.js" data-website-id="a5086a1a-be10-4dcb-a302-f64cbe0f0f64" data-domains="vandoeselaar.com"></script>
 </head>
@@ -46,18 +49,104 @@
 <section class="section-2">
 <div class="div-19">
 <h1 class="h1-2">SKY-<br>FINDER</h1>
-<p class="p-7">A moving head, one of those swivelling stage lights, that looks at the sky. A Raspberry Pi with a camera and telephoto lens steers the motors after the moon and the ISS.</p>
-<p class="p-11">I am still working on this one. The build log will follow.</p>
+<p class="p-7">A moving head is built to light a stage. This one looks back: the lamp made way for a camera with a 156 mm lens, and it follows the moon.</p>
+<p class="p-11">Work in progress, December 2026</p>
 </div>
-<svg class="svg-2" data-picture-slot viewBox="0 0 600 450" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<a class="foto" href="/img/foto-maan-wolken.webp" aria-label="Open original photo: The moon, half hidden behind dark clouds"><img class="echt img-3" src="/img/foto-skyfinder.webp" srcset="/img/foto-skyfinder-700.webp 700w, /img/foto-skyfinder.webp 962w" sizes="(max-width: 900px) 100vw, 50vw" width="962" height="721" alt="" loading="lazy"><svg class="riso svg-2 svg-vol" viewBox="0 0 600 450" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 <defs><pattern id="korrel" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.3" fill="#17130D"></circle></pattern></defs>
 <circle cx="352" cy="214" r="136" fill="#FF4896"></circle><circle cx="342" cy="206" r="136" fill="#ECE6D8"></circle>
 <path d="M342 70a136 136 0 0 1 0 272a182 182 0 0 0 0 -272Z" fill="url(#korrel)"></path>
 <circle cx="296" cy="164" r="24" fill="url(#korrel)"></circle><circle cx="322" cy="258" r="34" fill="url(#korrel)"></circle><circle cx="262" cy="232" r="13" fill="url(#korrel)"></circle>
-<path d="M-10 412Q300 300 610 38" fill="none" stroke="#FFD91A" stroke-width="5" stroke-dasharray="14 12"></path>
-<g transform="translate(120 366) rotate(-22)" fill="#FFD91A"><rect x="-9" y="-9" width="18" height="18"></rect><rect x="-44" y="-15" width="28" height="30"></rect><rect x="16" y="-15" width="28" height="30"></rect><rect x="-44" y="-2" width="88" height="4"></rect></g>
-</svg>
+<path d="M-10 420Q250 150 610 110" fill="none" stroke="#FFD91A" stroke-width="5" stroke-dasharray="14 12"></path>
+<g transform="translate(126 299) rotate(53)" fill="#FFD91A"><rect x="-9" y="-9" width="18" height="18"></rect><rect x="-44" y="-15" width="28" height="30"></rect><rect x="16" y="-15" width="28" height="30"></rect><rect x="-44" y="-2" width="88" height="4"></rect></g>
+</svg><span class="chip" aria-hidden="true">original photo</span></a>
 </section>
+
+<article class="div-27">
+<h2 class="h2-3">What it does</h2>
+<p class="p-3">Skyfinder stands at home, behind a window. I open a web page on my phone, press “follow moon” and the head turns towards it. The page also has a live image, arrow buttons, focus, a photo button and a night mode in red.</p>
+<p class="p-3">A Raspberry Pi 4 calculates where the moon is, using the Python library Skyfield. It sends the movements to an old Arduino Mega with a CNC Shield, which runs my own firmware and drives the stepper motors.</p>
+<p class="p-3">The Pi knows where the moon is, but not which way the head is pointing. So I steer to the moon by hand once, put it on the crosshair and press save. After one such calibration, “follow moon” put it 0.006 degrees from the crosshair. That is less than one motor step, and I measured it once, so some luck may be involved.</p>
+<p class="p-3">The maths turned out to be the easy part. Most of the work went into a tube that sticks, a head that sags and a power supply that gives just too little.</p>
+
+<h2 class="h2-4">First light, mostly purple</h2>
+<p class="p-3">The first pictures, in November, showed an overexposed moon in a purple glow. The purple comes from the camera, which has no infrared filter.</p>
+<figure class="figure-1 los"><a href="/img/foto-maan-paars.webp"><img src="/img/foto-maan-paars.webp" srcset="/img/foto-maan-paars-700.webp 700w, /img/foto-maan-paars.webp 1280w" sizes="(max-width: 900px) 100vw, 50vw" width="1280" height="960" alt="Overexposed white moon with two faint purple copies of it to the right" loading="lazy"></a><figcaption class="figcaption-1">22 November: far too bright, with two purple ghosts of the moon next to it.</figcaption></figure>
+<div class="galerij twee">
+<figure class="figure-1"><a href="/img/foto-maan-rand.webp"><img src="/img/foto-maan-rand.webp" srcset="/img/foto-maan-rand-700.webp 700w, /img/foto-maan-rand.webp 1280w" sizes="(max-width: 900px) 100vw, 50vw" width="1280" height="960" alt="Overexposed moon with dark seas on the left and a bright blue edge on the right" loading="lazy"></a><figcaption class="figcaption-1">The same evening, with a blue edge.</figcaption></figure>
+<figure class="figure-1"><a href="/img/foto-maan-wolken.webp"><img src="/img/foto-maan-wolken.webp" srcset="/img/foto-maan-wolken-700.webp 700w, /img/foto-maan-wolken.webp 1280w" sizes="(max-width: 900px) 100vw, 50vw" width="1280" height="960" alt="Yellowish moon, its lower left half hidden behind dark clouds" loading="lazy"></a><figcaption class="figcaption-1">Behind the clouds, and for once not overexposed.</figcaption></figure>
+</div>
+<p class="p-3">I had just replaced a 135 mm lens with the 156 mm one. The edge of the moon got sharper, but its surface got softer and a grey haze hung over the picture.</p>
+<p class="p-3">Focusing was done by hand: slide the tube, hold a ruler next to it, draw a line. One millimetre often turned out to be two or three. The next evening there was fog outside and condensation on the window.</p>
+
+<h2 class="h2-4">Fifty frames, keep the best half</h2>
+<p class="p-3">Air trembles, so a single photo of the moon is a gamble. Skyfinder therefore takes 50 frames, picks the sharpest 25, lines them up, averages them and sharpens the result. This is called stacking.</p>
+<p class="p-3">My first stacks were blurrier than the loose photos they were made of. The software was not lining up the moon. It was lining up the things that never move: hot pixels, stripes and dirt on the sensor. The dust was aligned perfectly, and the moon was smeared out over it.</p>
+<p class="p-3">Finding the middle of the moon went wrong too. The software missed the dark seas, so it put the centre too far towards the bright side.</p>
+<p class="p-3">With both fixed, the crater Tycho appeared with its rays, and I could see the rims of craters.</p>
+<figure class="figure-1 los"><a href="/img/foto-maan-vol.webp"><img src="/img/foto-maan-vol.webp" srcset="/img/foto-maan-vol-700.webp 700w, /img/foto-maan-vol.webp 1241w" sizes="(max-width: 900px) 100vw, 50vw" width="1241" height="1241" alt="Sharp black and white picture of the almost full moon, with the bright crater Tycho and its rays near the bottom" loading="lazy"></a><figcaption class="figcaption-1">23 November, a stack of 50 frames. The bright spot near the bottom is Tycho, with its rays around it. The lens was still set by hand.</figcaption></figure>
+
+<h2 class="h2-4">Giving it a focus motor</h2>
+<p class="p-3">The ruler had to go. I designed a motorised focus in OpenSCAD and 3D-printed it: a sliding tube, moved by a small NEMA 8 stepper motor on an M5 threaded rod. One millimetre is 2000 motor steps. Then the mechanical trouble began.</p>
+<ul class="ul-3">
+<li>One slot of the CNC Shield was faulty. Its step signal only dropped to about 2 volts, so I moved the pan motor to another slot.</li>
+<li>The lens became heavier, and sometimes the head simply fell down. Mounting the tube and camera 15 mm lower helped, and so did speeding up and slowing down gently while it looks for its zero point.</li>
+<li>The sliding tube stuck and then shot loose. Sanding and grease did nothing. The hole for the motor was too tight, and a new motor plate made it slide much better.</li>
+<li>The last ticking stopped with a rubber band. Not too tight, though: then the focus ended up as much as 1242 steps off, more than half a millimetre.</li>
+</ul>
+<p class="p-3">So my 3D-printed precision focus has a rubber band around it, and it is better for it.</p>
+
+<h2 class="h2-4">A weather vane in the rain</h2>
+<p class="p-3">No moon on a rainy day in December, so I moved Skyfinder up one floor and aimed it at a weather vane, through a window full of drops. A good target for teaching it to focus by itself.</p>
+<p class="p-3">It searches in steps of 0.2 mm first, then in steps of 0.03 mm around the best spot. In simulation, noise and changing light fooled the first version. Now it only counts detail that is the same in two frames in a row.</p>
+<p class="p-3">Two other problems came up that day. The head sagged now and then, probably because the motor driver held on with only 70 percent of its current when standing still. I could no longer reach the Mega over USB to flash it, so the Pi now sends it a command to hold at 100 percent.</p>
+<p class="p-3">The Pi itself was not getting enough voltage. A MacBook charger seemed to solve that, until I removed the old converter and the Pi would not start at all. The converter had been helping all along. With the original Raspberry Pi power supply it was fixed.</p>
+
+<h2 class="h2-4">Same number, different picture</h2>
+<p class="p-3">Autofocus found the sharpest position, moved away and came back to it. The counter said exactly 4.77 mm every time. The picture was different every time.</p>
+<p class="p-3">The counter was not lying. In a test with the rubber band it came back within 26 steps, about a hundredth of a millimetre. But the tube remembers which side it came from. There is a little play in it, and the lens ends up somewhere else when it arrives from the other direction.</p>
+<p class="p-3">With this lens you notice. At f/3.9 the sharp zone is, by calculation, only 0.01 to 0.02 mm deep.</p>
+<p class="p-3">So I made it approach the sharp position from further away, to push the play out. That was not enough. What worked was taking the same route every time, wherever it came from.</p>
+<table class="t table-1">
+<thead><tr><th scope="col">Approach</th><th scope="col">Sharpness after returning</th><th scope="col">Side matters?</th></tr></thead>
+<tbody>
+<tr><th scope="row">0.5 mm run-up</th><td>0.47 to 0.73</td><td>Yes</td></tr>
+<tr><th scope="row">2 mm run-up</th><td>0.88 to 1.24</td><td>Yes</td></tr>
+<tr><th scope="row">2 mm run-up, always the same route</th><td>1.84 to 2.11</td><td>No</td></tr>
+</tbody>
+</table>
+<p class="figcaption-1 p-3">Only compare the numbers within a row. The light changed between the tests, so a higher number in another row does not mean a sharper picture.</p>
+<p class="p-3">You do not always have to get rid of play. Take it up the same way every time and it becomes predictable.</p>
+
+<h2 class="h2-4">Do not point this at the sun</h2>
+<p class="p-3">A 40 mm lens aimed at the sun can destroy the camera. The software therefore refuses every movement that comes too close to the sun, also when the sun is only somewhere along the way. Finding the zero point counts as a movement too.</p>
+<p class="p-3">Normally it keeps 10 degrees away. If I set the direction with the compass of my phone it keeps 25, because such a compass can be well off. I need that setting: after the move upstairs, Skyfinder was a quarter turn wrong about where it was looking.</p>
+<p class="p-13"><strong>If you build something like this:</strong> never look at the sun through a lens, and build in the sun protection before you let the motors move on their own.</p>
+
+<h2 class="h2-4">What is next</h2>
+<p class="p-3">The best moon pictures so far are from November, when I still set the lens by hand. The motorised focus has only seen a weather vane. First I have to calibrate on the moon again, and then let it focus on the moon itself.</p>
+<p class="p-3">After that comes the ISS. There is a script that calculates when it passes over and plans the path in advance. Whether the head can keep up, I still have to find out.</p>
+
+<h2 class="h2-4">The parts</h2>
+<dl class="dl-2">
+<dt class="dt-1">Computer</dt><dd class="dd-2">Raspberry Pi 4, 4 GB</dd>
+<dt class="dt-1">Motor control</dt><dd class="dd-2">Arduino Mega (ATmega1280), CNC Shield V3, TMC2209 drivers</dd>
+<dt class="dt-1">Movement</dt><dd class="dd-2">142.2 steps per degree, just over 7 degrees per second</dd>
+<dt class="dt-1">Camera</dt><dd class="dd-2">Arducam with OV5647, no infrared filter</dd>
+<dt class="dt-1">Lens</dt><dd class="dd-2">AstroMedia achromat, 40 mm wide, 156.4 mm focal length</dd>
+<dt class="dt-1">Field of view</dt><dd class="dd-2">About 1.33 by 1 degree</dd>
+<dt class="dt-1">Language</dt><dd class="dd-2">Python on the Pi</dd>
+</dl>
+</article>
+
+<nav class="leesmeer" aria-labelledby="leesmeer">
+<h2 id="leesmeer" class="h2-5">Read more</h2>
+<ul>
+<li><a href="/tinkering/measuring-a-backspin/">I measured a backspin, then ignored the numbers</a><span>What a CDJ does when you let go of the wheel</span></li>
+<li><a href="/tinkering/cdj-1000mkx/">CDJ-1000MKX</a><span>New firmware and main board for a 2006 player</span></li>
+<li><a href="/tinkering/moviemoment/">MovieMoment</a><span>A public pay phone that calls strangers, and waits for them to call back</span></li>
+</ul>
+</nav>
 
 </main>
 
