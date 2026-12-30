@@ -20,7 +20,7 @@ window.speel = function (kop) {
 
   var pen = doek.getContext('2d'), regels = ['JOB VAN', 'DOESELAAR'], letters = [];
   var B, H, maat, plank = { x: 0, y: 0, b: 0, h: 12 }, bal = { x: 0, y: 0, vx: 0, vy: 0, r: 9 };
-  var los = false, treffers = 0, pijl = 0, vorige = 0, beeld = 0;
+  var los = false, treffers = 0, pijl = 0, vaart = 0, doel = null, vorige = 0, beeld = 0;
 
   regels.forEach(function (regel, r) {
     regel.split('').forEach(function (teken, i) { if (teken !== ' ') letters.push({ teken: teken, r: r, i: i, over: 2 }); });
@@ -43,9 +43,15 @@ window.speel = function (kop) {
     });
     plank.b = Math.min(200, Math.max(90, B * 0.16));
     plank.y = H - Math.max(56, H * 0.12);
-    plank.x = deel * B;
+    plank.x = deel * B; doel = null;
     klem();
     if (!los) opPlank(); else { bal.x = Math.min(bal.x, B - bal.r); bal.y = Math.min(bal.y, plank.y - bal.r); }
+  }
+  // De plank glijdt naar muis of vinger; met de pijltjes trekt hij op. Ook in een breed venster nooit sneller dan 950 px per seconde
+  function schuif(dt) {
+    if (pijl) { doel = null; vaart = Math.min(950, Math.max(480, B * 0.9), vaart + 2200 * dt); plank.x += pijl * vaart * dt; }
+    else if (doel !== null) plank.x += (doel - plank.x) * (1 - Math.exp(-dt / 0.04));
+    klem();
   }
   function klem() { plank.x = Math.max(plank.b / 2, Math.min(B - plank.b / 2, plank.x)); }
   function opPlank() { los = false; bal.x = plank.x; bal.y = plank.y - bal.r - 1; }
@@ -99,7 +105,7 @@ window.speel = function (kop) {
   function ronde(nu) {
     var dt = Math.min(0.034, (nu - (vorige || nu)) / 1000);
     vorige = nu;
-    if (pijl) { plank.x += pijl * dt * Math.max(480, B * 0.9); klem(); }
+    schuif(dt);
     if (!los) opPlank();
     else for (var n = Math.ceil(tempo() * dt / 5), i = 0; i < n && los; i++) stap(dt / n);
     teken();
@@ -117,13 +123,13 @@ window.speel = function (kop) {
 
   function toets(e) {
     var kant = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (kant) { pijl = e.type === 'keydown' ? kant : pijl === kant ? 0 : pijl; e.preventDefault(); }
+    if (kant) { if (e.type === 'keydown' && pijl !== kant) vaart = 250; pijl = e.type === 'keydown' ? kant : pijl === kant ? 0 : pijl; e.preventDefault(); }
     else if (e.key === ' ' && e.target !== sluit) { if (e.type === 'keydown') start(); e.preventDefault(); }
   }
   venster.addEventListener('keydown', toets);
   venster.addEventListener('keyup', toets);
-  doek.addEventListener('pointermove', function (e) { plank.x = e.clientX; klem(); });
-  doek.addEventListener('pointerdown', function (e) { plank.x = e.clientX; klem(); start(); });
+  doek.addEventListener('pointermove', function (e) { doel = e.clientX; });
+  doek.addEventListener('pointerdown', function (e) { doel = e.clientX; start(); });
   sluit.addEventListener('click', function () { venster.close(); });
   addEventListener('resize', indeling);
   venster.addEventListener('close', function () {
