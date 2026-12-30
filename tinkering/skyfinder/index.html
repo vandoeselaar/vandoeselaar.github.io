@@ -88,13 +88,14 @@
 <figure class="figure-1 los"><a href="/img/foto-maan-vol.webp"><img src="/img/foto-maan-vol.webp" srcset="/img/foto-maan-vol-700.webp 700w, /img/foto-maan-vol.webp 1241w" sizes="(max-width: 900px) 100vw, 50vw" width="1241" height="1241" alt="Sharp black and white picture of the almost full moon, with the bright crater Tycho and its rays near the bottom" loading="lazy"></a><figcaption class="figcaption-1">23 November, a stack of 50 frames. The bright spot near the bottom is Tycho, with its rays around it. The lens was still set by hand.</figcaption></figure>
 
 <h2 class="h2-4">Giving it a focus motor</h2>
-<p class="p-3">The ruler had to go. I designed a motorised focus in OpenSCAD and 3D-printed it: a sliding tube, moved by a small NEMA 8 stepper motor on an M5 threaded rod. One millimetre is 2000 motor steps. Then the mechanical trouble began.</p>
+<p class="p-3">The ruler had to go. I brainstormed with Claude about a motorised focus, drawn in OpenSCAD and 3D-printed: a sliding tube, moved by a small NEMA 8 stepper motor on an M5 threaded rod. One millimetre is 2000 motor steps. Then the mechanical trouble began.</p>
 <ul class="ul-3">
 <li>One slot of the CNC Shield was faulty. Its step signal only dropped to about 2 volts, so I moved the pan motor to another slot.</li>
 <li>The lens became heavier, and sometimes the head simply fell down. Mounting the tube and camera 15 mm lower helped, and so did speeding up and slowing down gently while it looks for its zero point.</li>
 <li>The sliding tube stuck and then shot loose. Sanding and grease did nothing. The hole for the motor was too tight, and a new motor plate made it slide much better.</li>
 <li>The last ticking stopped with a rubber band. Not too tight, though: then the focus ended up as much as 1242 steps off, more than half a millimetre.</li>
 </ul>
+<p class="p-3">The rubber band was not Claude’s idea. Claude kept wanting to print the parts again. I suggested a spring under the nut and a rubber band, with small wheels to guide the tube as plan B. The rubber band was the easiest fix for now.</p>
 <p class="p-3">So my 3D-printed precision focus has a rubber band around it, and it is better for it.</p>
 
 <h2 class="h2-4">A weather vane in the rain</h2>
