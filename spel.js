@@ -1,5 +1,6 @@
 // Verstopt spel: speel de letters van de naam weg. Laadt pas na een klik op de roze plaat in het logo (site.js).
 // De eerste treffer slaat de inkt van een letter, de tweede ook de drukkleuren erachter.
+var spelbron = document.currentScript && document.currentScript.src;
 window.speel = function (kop) {
   var nl = document.documentElement.lang === 'nl', stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ROZE = '#FF4896', BLAUW = '#1E52D6';
@@ -24,6 +25,8 @@ window.speel = function (kop) {
   var los = false, treffers = 0, pijlen = [], vast = 0, vaart = 0, levens = 3, doel = null, vorige = 0, beeld = 0;
   // De klok loopt vanaf de eerste start, ook als de bal kwijt is. klaar telt de seconden sinds het einde, gewonnen of verloren
   var tijd = 0, loopt = false, klaar = null;
+  // Bij het derde leven wordt de bal een beestje dat van de plank springt; monster.js neemt het dan over
+  var beest = null;
 
   regels.forEach(function (regel, r) {
     regel.split('').forEach(function (teken, i) { if (teken !== ' ') letters.push({ teken: teken, r: r, i: i, over: 2 }); });
@@ -70,6 +73,8 @@ window.speel = function (kop) {
     // Even wachten, zodat een late klik of spatie de eindtijd niet meteen wegklikt
     if (klaar !== null) { if (klaar > 0.6) { if (levens) venster.close(); else opnieuw(); } return; }
     // Willekeurig naar links of rechts, nooit recht omhoog
+    if (beest) return;
+    if (!los && levens === 1 && window.monster) { beest = { t: 0, x: bal.x, y: plank.y, kant: plank.x < B / 2 ? 1 : -1, vy: 0, plat: 0.3 }; loopt = true; return; }
     if (!los) { los = loopt = true; schiet((Math.random() < 0.5 ? -1 : 1) * (0.15 + Math.random() * 0.5)); }
   }
   function opnieuw() {
@@ -77,6 +82,23 @@ window.speel = function (kop) {
     treffers = tijd = 0; levens = 3; loopt = false; klaar = null;
     doek.setAttribute('aria-label', uitleg);
     opPlank();
+  }
+  function haalMonster() {
+    if (window.monster || !spelbron) return;
+    var s = document.createElement('script');
+    s.src = new URL('monster.js', spelbron).href;
+    document.head.append(s);
+  }
+  // Eerst even verbaasd kijken, dan met een boogje van de plank af en de site in vallen
+  function ontsnap(dt) {
+    var was = beest.t;
+    beest.t += dt;
+    if (beest.t < 1) { beest.x = plank.x; beest.plat = beest.t < 0.8 ? 0.3 * Math.exp(-beest.t * 4) * Math.cos(beest.t * 22) : 0.3; return; }
+    if (was < 1) beest.vy = -720;
+    beest.vy += 1600 * dt; beest.y += beest.vy * dt;
+    beest.x = Math.max(24, Math.min(B - 24, beest.x + beest.kant * (plank.b / 2 + 60) * dt));
+    beest.plat = -0.12;
+    if (beest.y > H + 60) { venster.close(); window.monster({ tijd: tijd, x: beest.x }); }
   }
   function einde(tekst) { klaar = 0; doek.setAttribute('aria-label', tekst); }
   function klok() {
@@ -91,6 +113,7 @@ window.speel = function (kop) {
     if (bal.y < bal.r) { bal.y = bal.r; bal.vy = Math.abs(bal.vy); }
     if (bal.y > H + 40) {
       if (!--levens) einde(nl ? 'Game over. Spatie begint opnieuw.' : 'Game over. Space starts again.');
+      if (levens === 1) haalMonster();
       return opPlank();
     }
     // Hoe verder van het midden van de plank, hoe schuiner de bal wegkaatst
@@ -132,8 +155,13 @@ window.speel = function (kop) {
       letters.forEach(function (l) { if (l.over >= laag[3]) pen.fillText(l.teken, l.x + laag[1], l.y + l.h + laag[2]); });
     });
     pen.fillStyle = BLAUW; pen.fillRect(plank.x - plank.b / 2, plank.y, plank.b, plank.h);
-    pen.fillStyle = ROZE; pen.beginPath(); pen.arc(bal.x, bal.y, bal.r, 0, 7); pen.fill();
-    pen.fillStyle = papier; pen.beginPath(); pen.arc(bal.x, bal.y, 2.5, 0, 7); pen.fill();
+    if (beest) window.monster.beestje(pen, beest.x, beest.y, 18 + 20 * Math.min(1, beest.t * 3), {
+      plat: beest.plat, dicht: beest.t > 0.45 && beest.t < 0.57, kijk: { x: beest.t < 0.3 ? 0 : beest.t < 0.6 ? -beest.kant : beest.kant, y: beest.vy > 0 ? 0.8 : 0 }
+    });
+    else {
+      pen.fillStyle = ROZE; pen.beginPath(); pen.arc(bal.x, bal.y, bal.r, 0, 7); pen.fill();
+      pen.fillStyle = papier; pen.beginPath(); pen.arc(bal.x, bal.y, 2.5, 0, 7); pen.fill();
+    }
     if (!los && !treffers) {
       pen.fillStyle = inkt; pen.textAlign = 'center'; pen.font = "15px 'IBM Plex Mono', monospace";
       pen.fillText(nl ? 'klik, tik of spatie om te beginnen' : 'click, tap or space to start', B / 2, plank.y - 48);
@@ -156,6 +184,8 @@ window.speel = function (kop) {
     vorige = nu;
     if (klaar !== null) klaar += dt; else if (loopt) tijd += dt;
     schuif(dt);
+    if (beest) ontsnap(dt);
+    if (!venster.open) return;
     if (!los) opPlank();
     else if (klaar === null) for (var n = Math.ceil(tempo() * dt / 5), i = 0; i < n && los; i++) stap(dt / n);
     if (klaar === null && !letters.some(function (l) { return l.over; })) einde((nl ? 'Klaar. Jouw tijd: ' : 'Done. Your time: ') + klok());

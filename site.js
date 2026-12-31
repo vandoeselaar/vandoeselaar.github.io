@@ -48,6 +48,16 @@
     });
   }
 
+  // Tweede deel van het spel: gaat verder nadat het beestje een link volgde, of start direct met #monster
+  var reis = null;
+  try { reis = JSON.parse(sessionStorage.getItem('monster')); sessionStorage.removeItem('monster'); } catch (e) { /* geen opslag, dan geen spel */ }
+  if (window.HTMLDialogElement && (reis || location.hash === '#monster')) {
+    var m = document.createElement('script');
+    m.src = new URL('monster.js', hier).href;
+    m.onload = function () { window.monster(reis || {}); };
+    document.head.append(m);
+  }
+
   // Video's: YouTube laadt pas na een klik. Zonder JavaScript is het een gewone link
   alle('a[data-video]').forEach(function (a) {
     a.addEventListener('click', function (e) {

@@ -266,6 +266,7 @@ mark{background:#FFD91A;color:#17130D;font-weight:600;padding:0 4px}
 .plaat{position:absolute;z-index:2;left:15%;top:40%;width:40%;aspect-ratio:1/1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .plaat[hidden]{display:none}
 .spel{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:var(--papier)}
+.monster{background:none}
 .spel canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 .spel button{position:absolute;right:12px;top:8px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--inkt);font:32px/1 'IBM Plex Mono',monospace;cursor:pointer}
 html:has(.spel[open]){overflow:hidden}
