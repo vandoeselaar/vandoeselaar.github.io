@@ -41,7 +41,7 @@
       if (id('spel')) return;
       var s = document.createElement('script');
       s.id = 'spel';
-      s.src = new URL('spel.js', hier).href;
+      s.src = new URL('spel.js' + new URL(hier).search, hier).href;
       s.onload = function () { window.speel(id('naam')); };
       s.onerror = function () { s.remove(); };
       document.head.append(s);
@@ -53,7 +53,7 @@
   try { reis = JSON.parse(sessionStorage.getItem('monster')); sessionStorage.removeItem('monster'); } catch (e) { /* geen opslag, dan geen spel */ }
   if (window.HTMLDialogElement && (reis || location.hash === '#monster')) {
     var m = document.createElement('script');
-    m.src = new URL('monster.js', hier).href;
+    m.src = new URL('monster.js' + new URL(hier).search, hier).href;
     m.onload = function () { window.monster(reis || {}); };
     document.head.append(m);
   }

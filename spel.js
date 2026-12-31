@@ -86,7 +86,7 @@ window.speel = function (kop) {
   function haalMonster() {
     if (window.monster || !spelbron) return;
     var s = document.createElement('script');
-    s.src = new URL('monster.js', spelbron).href;
+    s.src = new URL('monster.js' + new URL(spelbron).search, spelbron).href;
     document.head.append(s);
   }
   // Eerst even verbaasd kijken, dan met een boogje van de plank af en de site in vallen
